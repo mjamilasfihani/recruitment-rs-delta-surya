@@ -6,6 +6,12 @@ export default defineConfig({
     plugins: [
         laravel({
             input: [
+                // Vendor & 3rd Party Resources
+                "resources/sass/vendors/bootstrap-icons.scss",
+                "resources/sass/vendors/coreui.scss",
+                "resources/js/vendors/coreui.bundle.js",
+                "resources/js/vendors/sweetalert2.js",
+
                 // Layouts > App Layout
                 "resources/sass/layouts/app-styles.scss",
                 "resources/js/layouts/app-scripts.js",

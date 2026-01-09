@@ -12,42 +12,86 @@
 
     <!-- Fonts -->
     <link href="https://fonts.bunny.net" rel="preconnect">
-    <link href="https://fonts.bunny.net/css?family=xxxxx&display=swap" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=Figtree:300,400,500,600,700&display=swap" rel="stylesheet">
 
     @stack('before-styles')
 
     <!-- General CSS Files -->
-    <link href="" rel="stylesheet">
-    <link href="" rel="stylesheet">
+    @vite(['resources/sass/vendors/bootstrap-icons.scss'])
+    @vite(['resources/sass/vendors/coreui.scss'])
 
     <!-- CSS Libraries -->
     @stack('styles')
 
     <!-- Template CSS -->
-    <link href="" rel="stylesheet">
-    <link href="" rel="stylesheet">
+    @vite(['resources/sass/layouts/sidenav-styles.scss'])
 
     @stack('after-styles')
 </head>
 <body>
-    <div id="app">
-        {{ $slot }}
+    <div class="sidebar sidebar-dark sidebar-fixed border-end" id="sidebar">
+        <div class="sidebar-header border-bottom">
+            <div class="sidebar-brand">#</div>
+            <button class="btn-close d-lg-none" data-coreui-theme="dark" type="button" aria-label="Close" onclick="coreui.Sidebar.getInstance(document.querySelector('#sidebar')).toggle()"></button>
+        </div>
+        @include("{$logged_in_user->type}.includes.sidebar-nav")
+    </div>
+    <div class="wrapper d-flex flex-column min-vh-100">
+        <header class="header header-sticky p-0 mb-4">
+            <div class="container-fluid px-4">
+                <button class="header-toggler" type="button" style="margin-inline-start: -14px" onclick="coreui.Sidebar.getInstance(document.querySelector('#sidebar')).toggle()">
+                    <i class="bi bi-list"></i>
+                </button>
+                <ul class="header-nav">
+                    <li class="nav-item">
+                        <a class="nav-link text-uppercase" href="{{ url()->current() }}">{{ __(Str::ucfirst($logged_in_user->type)) }} Panel</a>
+                    </li>
+                </ul>
+                <ul class="header-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link py-0 pe-0" data-coreui-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+                            <div class="avatar avatar-md">
+                                <img class="avatar-img" src="https://gravatar.com/avatar/{{ hash('sha256', $logged_in_user->email) }}?s=100" alt="Avatar">
+                            </div>
+                        </a>
+                        @include("{$logged_in_user->type}.includes.dropdown-menu")
+                    </li>
+                </ul>
+            </div>
+            @isset($breadcrumb)
+                <div class="container-fluid border-top px-4">
+                    <nav aria-label="breadcrumb" style="--cui-breadcrumb-divider: '&rsaquo;'">
+                        {{ $breadcrumb }}
+                    </nav>
+                </div>
+            @endisset
+        </header>
+        <div class="body flex-grow-1" id="app">
+            <div class="container-lg px-4 mb-4">
+                {{ $slot }}
+            </div>
+        </div>
+        <footer class="footer px-4 py-3">
+            <div>
+                &copy; {{ date('Y') }} <b>{{ app_name() }}</b> | {{ __('All rights reserved.') }}
+            </div>
+            <div class="ms-auto">
+                <i class="text-danger bi bi-heart-fill"></i>
+            </div>
+        </footer>
     </div>
 
     @stack('before-scripts')
 
     <!-- General JS Files -->
-    <script src=""></script>
-    <script src=""></script>
-    <script src=""></script>
-    <script src=""></script>
+    @vite(['resources/js/vendors/coreui.bundle.js'])
+    @vite(['resources/js/vendors/sweetalert2.js'])
 
     <!-- JS Libraries -->
     @stack('scripts')
 
     <!-- Template JS -->
-    <script src=""></script>
-    <script src=""></script>
+    @vite(['resources/js/layouts/sidenav-scripts.js'])
 
     @stack('after-scripts')
 </body>

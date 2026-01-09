@@ -1,0 +1,66 @@
+.simplebar-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+body {
+    background-color: var(--cui-tertiary-bg);
+}
+
+.wrapper {
+    width: 100%;
+    padding-inline: var(--cui-sidebar-occupy-start, 0)
+        var(--cui-sidebar-occupy-end, 0);
+    will-change: auto;
+    transition: padding 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wrapper {
+        transition: none;
+    }
+}
+
+.header > .container-fluid,
+.sidebar-header {
+    min-height: calc(4rem + 1px);
+}
+
+.sidebar-brand-full {
+    margin-left: 3px;
+}
+
+.sidebar-header .nav-underline-border {
+    --cui-nav-underline-border-link-padding-x: 1rem;
+    --cui-nav-underline-border-gap: 0;
+}
+
+.sidebar-header .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: calc(4rem + 1px);
+}
+
+.sidebar-toggler {
+    margin-inline-start: auto;
+}
+
+.sidebar-narrow .sidebar-toggler,
+.sidebar-narrow-unfoldable:not(:hover) .sidebar-toggler {
+    -webkit-margin-end: auto;
+    margin-inline-end: auto;
+}
+
+.header > .container-fluid + .container-fluid {
+    min-height: 3rem;
+}
+
+.required::after {
+    content: " \002A"; /* Unicode for asterisk */
+    color: red;
+}
+
+.footer {
+    min-height: calc(3rem + 1px);
+}
