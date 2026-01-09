@@ -22,6 +22,20 @@ final class User extends Authenticatable implements MustVerifyEmail
         Traits\Scope\UserScope;
 
     /**
+     * Type is DOCTOR.
+     *
+     * @var string
+     */
+    public const TYPE_DOCTOR = 'doctor';
+
+    /**
+     * Type is PHARMACIST
+     *
+     * @var string
+     */
+    public const TYPE_PHARMACIST = 'pharmacist';
+
+    /**
      * The database connection that should be used by the model.
      *
      * @var \UnitEnum|string|null
@@ -41,6 +55,7 @@ final class User extends Authenticatable implements MustVerifyEmail
      * @var list<string>
      */
     protected $fillable = [
+        'type',
         'name',
         'email',
         'password',

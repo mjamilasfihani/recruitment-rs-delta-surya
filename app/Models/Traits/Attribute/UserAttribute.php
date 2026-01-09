@@ -6,6 +6,7 @@ namespace App\Models\Traits\Attribute;
 
 /**
  * @property-read int|string $id
+ * @property-read string $type
  * @property-read string $name
  * @property-read string $email
  * @property-read \Illuminate\Support\Carbon|null $email_verified_at
