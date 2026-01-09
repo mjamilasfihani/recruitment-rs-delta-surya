@@ -22,6 +22,7 @@
         "larastan/larastan": "^3.8",
         "laravel-lang/attributes": "^2.14",
         "laravel-lang/lang": "^15.26",
+        "laravel/breeze": "^2.3",
         "laravel/pail": "^1.2",
         "laravel/pint": "^1.26",
         "laravel/sail": "^1.48",
