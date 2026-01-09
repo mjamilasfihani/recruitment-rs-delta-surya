@@ -12,20 +12,19 @@
 
     <!-- Fonts -->
     <link href="https://fonts.bunny.net" rel="preconnect">
-    <link href="https://fonts.bunny.net/css?family=xxxxx&display=swap" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=Figtree:300,400,500,600,700&display=swap" rel="stylesheet">
 
     @stack('before-styles')
 
     <!-- General CSS Files -->
-    <link href="" rel="stylesheet">
-    <link href="" rel="stylesheet">
+    @vite(['resources/sass/vendors/bootstrap-icons.scss'])
+    @vite(['resources/sass/vendors/coreui.scss'])
 
     <!-- CSS Libraries -->
     @stack('styles')
 
     <!-- Template CSS -->
-    <link href="" rel="stylesheet">
-    <link href="" rel="stylesheet">
+    @vite(['resources/sass/layouts/guest-styles.scss'])
 
     @stack('after-styles')
 </head>
@@ -37,17 +36,14 @@
     @stack('before-scripts')
 
     <!-- General JS Files -->
-    <script src=""></script>
-    <script src=""></script>
-    <script src=""></script>
-    <script src=""></script>
+    @vite(['resources/js/vendors/coreui.bundle.js'])
+    @vite(['resources/js/vendors/sweetalert2.js'])
 
     <!-- JS Libraries -->
     @stack('scripts')
 
     <!-- Template JS -->
-    <script src=""></script>
-    <script src=""></script>
+    @vite(['resources/js/layouts/guest-scripts.js'])
 
     @stack('after-scripts')
 </body>
