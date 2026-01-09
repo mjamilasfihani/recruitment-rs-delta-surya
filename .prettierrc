@@ -1,0 +1,17 @@
+{
+    "plugins": ["@shufo/prettier-plugin-blade"],
+    "overrides": [
+        {
+            "files": ["*.blade.php"],
+            "options": {
+                "parser": "blade",
+                "printWidth": 999999,
+                "wrapAttributes": "aligned-multiple",
+                "wrapAttributesMinAttrs": 2,
+                "sortHtmlAttributes": "code-guide",
+                "extraLiners": "",
+                "phpVersion": "auto"
+            }
+        }
+    ]
+}

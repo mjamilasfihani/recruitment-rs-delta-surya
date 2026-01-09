@@ -1,0 +1,101 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "mjamilasfihani/recruitment-rsdeltasurya",
+    "type": "project",
+    "description": "The Mohammad Jamil Asfihani mini project for Recruitment IT at RS Delta Surya official website.",
+    "keywords": [
+        "mohammad jamil asfihani mini project for recruitment it at rs delta surya",
+        "website"
+    ],
+    "license": "None",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^12.40",
+        "laravel/sanctum": "^4.2",
+        "laravel/tinker": "^2.10"
+    },
+    "require-dev": {
+        "driftingly/rector-laravel": "^2.1",
+        "fakerphp/faker": "^1.24",
+        "larastan/larastan": "^3.8",
+        "laravel-lang/attributes": "^2.14",
+        "laravel-lang/lang": "^15.26",
+        "laravel/pail": "^1.2",
+        "laravel/pint": "^1.26",
+        "laravel/sail": "^1.48",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.8",
+        "phpunit/phpunit": "^12.4",
+        "psalm/plugin-laravel": "^3.0",
+        "spatie/laravel-ignition": "^2.9"
+    },
+    "autoload": {
+        "files": [
+            "app/helpers.php"
+        ],
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "npx concurrently -c \"#93c5fd,#c4b5fd\" \"php artisan schedule:work\" \"php artisan queue:listen\" --names=schedule,queue --kill-others"
+        ],
+        "analyze": [
+            "phpstan analyze",
+            "psalm",
+            "rector process --dry-run"
+        ],
+        "sa": "@analyze",
+        "ci": [
+            "Composer\\Config::disableProcessTimeout",
+            "@cs",
+            "@analyze",
+            "@test"
+        ],
+        "cs": "pint --test -v",
+        "cs-fix": "pint -v",
+        "style": "@cs-fix",
+        "test": [
+            "@php artisan config:clear --ansi",
+            "@php artisan test --compact"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

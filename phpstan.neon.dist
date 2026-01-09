@@ -1,0 +1,22 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    tmpDir: build/phpstan
+
+    paths:
+        - app
+
+    excludePaths:
+        - app/Models/Traits/Relationship
+
+    # The highest is Level 9
+    level: 5
+
+    ignoreErrors:
+        -
+            identifiers:
+                - assign.propertyType
+                - return.type
+            paths:
+                - app/Repositories/BaseRepository.php
