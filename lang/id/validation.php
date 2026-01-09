@@ -195,6 +195,7 @@ return [
         'filter' => 'Saring',
         'finished_at' => 'selesai pada',
         'first_name' => 'nama depan',
+        'full_name' => 'nama lengkap',
         'gender' => 'jenis kelamin',
         'grand_prize' => 'hadiah utama',
         'group' => 'kelompok',
