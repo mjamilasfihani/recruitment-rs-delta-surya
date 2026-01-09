@@ -18,5 +18,27 @@ namespace App\Models\Traits\Method;
  */
 trait UserMethod
 {
-    //
+    /**
+     * Determine the type of the current user.
+     */
+    public function typeIs(string $type): bool
+    {
+        return $type === $this->type;
+    }
+
+    /**
+     * Users type is Doctor.
+     */
+    public function isDoctor(): bool
+    {
+        return $this->typeIs(static::TYPE_DOCTOR);
+    }
+
+    /**
+     * Users type is Pharmacist.
+     */
+    public function isPharmacist(): bool
+    {
+        return $this->typeIs(static::TYPE_PHARMACIST);
+    }
 }

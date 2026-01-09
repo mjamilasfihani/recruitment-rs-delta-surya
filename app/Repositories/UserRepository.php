@@ -43,6 +43,7 @@ final class UserRepository extends BaseRepository
 
         try {
             $model = $this->create([
+                'type' => $attributes['type'],
                 'name' => $attributes['name'],
                 'email' => $attributes['email'],
                 'password' => Hash::make($attributes['password']),
@@ -112,5 +113,42 @@ final class UserRepository extends BaseRepository
         DB::commit();
 
         return $result;
+    }
+
+    /**
+     * Set eloquent to load only users of a given type.
+     *
+     * @param  string  $type
+     * @return static
+     */
+    public function typeOf($type)
+    {
+        $this->scopes['typeOf'] = [$type];
+
+        return $this;
+    }
+
+    /**
+     * Set eloquent to load only doctor's type users.
+     *
+     * @return static
+     */
+    public function ofDoctor()
+    {
+        $this->scopes['ofDoctor'] = [];
+
+        return $this;
+    }
+
+    /**
+     * Set eloquent to load only pharmacist's type users.
+     *
+     * @return static
+     */
+    public function ofPharmacist()
+    {
+        $this->scopes['ofPharmacist'] = [];
+
+        return $this;
     }
 }
