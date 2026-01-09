@@ -24,7 +24,7 @@ trait UserScope
      */
     protected function scopeOfDoctor(Builder $query): void
     {
-        $this->scopeTypeOf(static::TYPE_DOCTOR);
+        $this->scopeTypeOf($query, static::TYPE_DOCTOR);
     }
 
     /**
@@ -32,6 +32,6 @@ trait UserScope
      */
     protected function scopeOfPharmacist(Builder $query): void
     {
-        $this->scopeTypeOf(static::TYPE_PHARMACIST);
+        $this->scopeTypeOf($query, static::TYPE_PHARMACIST);
     }
 }
