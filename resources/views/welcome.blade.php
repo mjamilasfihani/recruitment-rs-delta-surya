@@ -12,18 +12,18 @@
     @endpush
 
     <div>
-        <div class="d-flex justify-content-center align-items-center vh-100">
-            <div class="row g-3 text-center">
-                <div>
-                    <div class="spinner-border text-dark" role="status">
-                        <span class="visually-hidden">Loading...</span>
+        <section class="min-vh-100 d-flex align-items-center justify-content-center">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-auto text-center">
+                        <div class="spinner-border text-dark" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-3">Preparing Application...</p>
                     </div>
                 </div>
-                <div>
-                    <p>Preparing Application...</p>
-                </div>
             </div>
-        </div>
+        </section>
     </div>
 </x-layouts.app>
 
