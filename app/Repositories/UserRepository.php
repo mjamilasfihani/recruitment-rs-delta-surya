@@ -43,7 +43,7 @@ final class UserRepository extends BaseRepository
 
         try {
             $model = $this->create([
-                'type' => $attributes['type'],
+                'type' => $attributes['type'] ?? User::TYPE_PATIENT,
                 'name' => $attributes['name'],
                 'email' => $attributes['email'],
                 'password' => Hash::make($attributes['password']),
@@ -129,6 +129,18 @@ final class UserRepository extends BaseRepository
     }
 
     /**
+     * Set eloquent to load only admin's type users.
+     *
+     * @return static
+     */
+    public function ofAdmin()
+    {
+        $this->scopes['ofAdmin'] = [];
+
+        return $this;
+    }
+
+    /**
      * Set eloquent to load only doctor's type users.
      *
      * @return static
@@ -148,6 +160,18 @@ final class UserRepository extends BaseRepository
     public function ofPharmacist()
     {
         $this->scopes['ofPharmacist'] = [];
+
+        return $this;
+    }
+
+    /**
+     * Set eloquent to load only patient's type users.
+     *
+     * @return static
+     */
+    public function ofPatient()
+    {
+        $this->scopes['ofPatient'] = [];
 
         return $this;
     }

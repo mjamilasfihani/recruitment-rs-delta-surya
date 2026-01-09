@@ -27,6 +27,14 @@ trait UserMethod
     }
 
     /**
+     * Users type is Admin.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->typeIs(static::TYPE_ADMIN);
+    }
+
+    /**
      * Users type is Doctor.
      */
     public function isDoctor(): bool
@@ -40,5 +48,13 @@ trait UserMethod
     public function isPharmacist(): bool
     {
         return $this->typeIs(static::TYPE_PHARMACIST);
+    }
+
+    /**
+     * Users type is Patient.
+     */
+    public function isPatient(): bool
+    {
+        return $this->typeIs(static::TYPE_PATIENT);
     }
 }

@@ -22,6 +22,13 @@ final class User extends Authenticatable implements MustVerifyEmail
         Traits\Scope\UserScope;
 
     /**
+     * Type is ADMIN.
+     *
+     * @var string
+     */
+    public const TYPE_ADMIN = 'admin';
+
+    /**
      * Type is DOCTOR.
      *
      * @var string
@@ -34,6 +41,13 @@ final class User extends Authenticatable implements MustVerifyEmail
      * @var string
      */
     public const TYPE_PHARMACIST = 'pharmacist';
+
+    /**
+     * Type is PATIENT
+     *
+     * @var string
+     */
+    public const TYPE_PATIENT = 'patient';
 
     /**
      * The database connection that should be used by the model.
