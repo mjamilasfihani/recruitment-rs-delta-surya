@@ -30,7 +30,30 @@
 </head>
 <body>
     <div id="app">
-        {{ $slot }}
+
+        {{-- Toastable --}}
+        <x-toast icon="success"
+                 :title="__('Success!')"
+                 :text="session('message')" />
+        <x-toast icon="error"
+                 :title="when($errors->any(), __('Validation Error!'), __('Whoops!'))"
+                 :text="when($errors->any(), __('Please check your input to proceed.'), session('error'))" />
+        {{-- End of Toastable --}}
+
+        {{-- Section --}}
+        <section class="d-flex justify-content-center align-items-center vh-100">
+            <div class="container-lg py-3">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-4">
+                        <main>
+                            {{ $slot }}
+                        </main>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {{-- End of Section --}}
+
     </div>
 
     @stack('before-scripts')

@@ -1,0 +1,4 @@
+.required::after {
+    content: " \002A"; /* Unicode for asterisk */
+    color: red;
+}
