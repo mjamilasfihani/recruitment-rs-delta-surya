@@ -60,6 +60,20 @@ return [
             'report' => false,
         ],
 
+        'public-files' => [
+            'driver' => 'scoped',
+            'disk' => 'public',
+            'prefix' => 'files',
+            'read-only' => true,
+        ],
+
+        'public-images' => [
+            'driver' => 'scoped',
+            'disk' => 'public',
+            'prefix' => 'images',
+            'read-only' => true,
+        ],
+
     ],
 
     /*
