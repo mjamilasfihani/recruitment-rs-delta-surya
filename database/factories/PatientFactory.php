@@ -20,10 +20,11 @@ class PatientFactory extends Factory
     public function definition(): array
     {
         return [
+            'checkup_date' => ($now = now())->toDateString(),
             'name' => fake()->name(($gender = TypeGender::Female)->value),
             'age' => $age = rand(20, 60),
             'gender' => $gender,
-            'date_of_birth' => now()->subYears($age)->toDateString(),
+            'date_of_birth' => $now->subYears($age)->toDateString(),
             'address' => fake()->address(),
             'phone' => fake()->phoneNumber(),
             'email' => fake()->safeEmail(),

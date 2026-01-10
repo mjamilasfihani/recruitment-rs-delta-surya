@@ -14,6 +14,7 @@ return new class extends Migration
     {
         Schema::create('patients', function (Blueprint $table) {
             $table->id();
+            $table->date('checkup_date');
             $table->string('first_name');
             $table->string('last_name')->nullable();
             $table->unsignedInteger('age');

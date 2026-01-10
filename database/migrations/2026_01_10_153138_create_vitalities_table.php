@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('vitalities', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('patient_id');
-            $table->date('checkup_date');
             $table->string('temperature', 100);
             $table->string('blood_preasure_systole', 100);
             $table->string('blood_preasure_diastole', 100);
