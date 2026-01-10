@@ -32,7 +32,6 @@ class Vitality extends Model
      */
     protected $fillable = [
         'patient_id',
-        'checkup_date',
         'temperature',
         'blood_preasure', // --> updating via caster
         'blood_preasure_systole',

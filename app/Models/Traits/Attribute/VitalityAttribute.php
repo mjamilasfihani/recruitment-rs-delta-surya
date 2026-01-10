@@ -10,7 +10,6 @@ use Illuminate\Support\Str;
 /**
  * @property-read int|string $id
  * @property-read int|string $patient_id
- * @property-read \Illuminate\Support\Carbon $checkup_date
  * @property-read string $temperature
  * @property-read \App\Support\BloodPreasure $blood_preasure
  * @property-read string $heart_rate
@@ -30,7 +29,6 @@ trait VitalityAttribute
     protected function casts(): array
     {
         return [
-            'checkup_date' => 'date',
             'blood_preasure' => BloodPreasureCast::class,
             'body_count' => BodyCountCast::class,
         ];

@@ -43,6 +43,7 @@ final class PatientRepository extends BaseRepository
 
         try {
             $model = $this->create([
+                'checkup_date' => $attributes['checkup_date'] ?? now()->toDateString(),
                 'name' => PersonName::fromFull(fullName: $attributes['name']),
                 'age' => $attributes['age'],
                 'gender' => $attributes['gender'],

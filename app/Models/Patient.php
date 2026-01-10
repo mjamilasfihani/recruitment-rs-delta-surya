@@ -36,6 +36,7 @@ class Patient extends Model
      * @var list<string>
      */
     protected $fillable = [
+        'checkup_date',
         'first_name',
         'last_name',
         'name', // --> updating via caster

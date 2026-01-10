@@ -42,7 +42,6 @@ final class VitalityRepository extends BaseRepository
         try {
             $model = $this->create([
                 'patient_id' => $attributes['patient_id'],
-                'checkup_date' => $attributes['checkup_date'] ?? now()->toDateString(),
                 'temperature' => $attributes['temperature'],
                 'blood_preasure' => new BloodPreasure(systole: $attributes['blood_preasure_systole'], diastole: $attributes['blood_preasure_diastole']),
                 'heart_rate' => $attributes['heart_rate'],

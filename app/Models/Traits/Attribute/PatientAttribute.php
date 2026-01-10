@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 
 /**
  * @property-read int|string $id
+ * @property-read \Illuminate\Support\Carbon $checkup_date
  * @property-read \HosmelQ\NameOfPerson\PersonName $name
  * @property-read int $age
  * @property-read \App\Enums\TypeGender $gender
@@ -30,6 +31,7 @@ trait PatientAttribute
     protected function casts(): array
     {
         return [
+            'checkup_date' => 'date',
             'name' => PersonNameCast::class,
             'gender' => TypeGender::class,
             'date_of_birth' => 'date',
