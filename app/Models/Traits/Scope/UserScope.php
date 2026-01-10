@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
  * @method static Builder<static>|static ofAdmin() Scope a query to only include admin's type users.
  * @method static Builder<static>|static ofDoctor() Scope a query to only include doctor's type users.
  * @method static Builder<static>|static ofPharmacist() Scope a query to only include pharmacist's type users.
- * @method static Builder<static>|static ofPatient() Scope a query to only include patient's type users.
+ * @method static Builder<static>|static ofClient() Scope a query to only include client's type users.
  */
 trait UserScope
 {
@@ -46,10 +46,10 @@ trait UserScope
     }
 
     /**
-     * Scope a query to only include patient's type users.
+     * Scope a query to only include client's type users.
      */
-    protected function scopeOfPatient(Builder $query): void
+    protected function scopeOfClient(Builder $query): void
     {
-        $this->scopeTypeOf($query, static::TYPE_PATIENT);
+        $this->scopeTypeOf($query, static::TYPE_CLIENT);
     }
 }

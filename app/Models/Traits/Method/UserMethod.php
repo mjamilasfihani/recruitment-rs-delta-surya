@@ -51,10 +51,10 @@ trait UserMethod
     }
 
     /**
-     * Users type is Patient.
+     * Users type is Client.
      */
-    public function isPatient(): bool
+    public function isClient(): bool
     {
-        return $this->typeIs(static::TYPE_PATIENT);
+        return $this->typeIs(static::TYPE_CLIENT);
     }
 }
