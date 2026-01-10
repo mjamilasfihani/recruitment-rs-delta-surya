@@ -25,7 +25,7 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'type' => User::TYPE_PATIENT,
+            'type' => User::TYPE_CLIENT,
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
@@ -35,9 +35,9 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the model's type should be an admin.
+     * Indicate that the model's type should be an administrator.
      */
-    public function asAdmin(): static
+    public function administrator(): static
     {
         return $this->state(fn (array $attributes) => [
             'type' => User::TYPE_ADMIN,

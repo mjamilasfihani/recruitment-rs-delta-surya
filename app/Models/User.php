@@ -43,11 +43,11 @@ final class User extends Authenticatable implements MustVerifyEmail
     public const TYPE_PHARMACIST = 'pharmacist';
 
     /**
-     * Type is PATIENT
+     * Type is CLIENT
      *
      * @var string
      */
-    public const TYPE_PATIENT = 'patient';
+    public const TYPE_CLIENT = 'client';
 
     /**
      * The database connection that should be used by the model.
