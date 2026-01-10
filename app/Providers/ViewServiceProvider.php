@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Contracts\View\View as ViewContract;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -14,7 +15,9 @@ class ViewServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->booted(function () {
+            Paginator::useBootstrapFive();
+        });
     }
 
     /**

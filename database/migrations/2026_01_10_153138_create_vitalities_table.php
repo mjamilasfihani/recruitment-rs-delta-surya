@@ -15,12 +15,12 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('patient_id');
             $table->string('temperature', 100);
-            $table->string('blood_preasure_systole', 100);
-            $table->string('blood_preasure_diastole', 100);
+            $table->string('blood_preassure_systole', 100);
+            $table->string('blood_preassure_diastole', 100);
             $table->string('heart_rate', 100);
             $table->string('respiration_rate', 100);
-            $table->string('body_count_weight', 100);
             $table->string('body_count_height', 100);
+            $table->string('body_count_weight', 100);
             $table->text('notes')->nullable();
             $table->timestamps();
         });

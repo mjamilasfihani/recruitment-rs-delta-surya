@@ -67,9 +67,22 @@
             @endisset
         </header>
         <div class="body flex-grow-1" id="app">
-            <div class="container-lg px-4 mb-4">
+
+            {{-- Toastable --}}
+            <x-toast icon="success"
+                    :title="__('Success!')"
+                    :text="session('message')" />
+            <x-toast icon="error"
+                    :title="when($errors->any(), __('Validation Error!'), __('Whoops!'))"
+                    :text="when($errors->any(), __('Please check your input to proceed.'), session('error'))" />
+            {{-- End of Toastable --}}
+
+            {{-- Main --}}
+            <main class="container-lg px-4 mb-4">
                 {{ $slot }}
-            </div>
+            </main>
+            {{-- End of Main --}}
+
         </div>
         <footer class="footer px-4 py-3">
             <div>

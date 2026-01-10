@@ -2,7 +2,7 @@
 
 namespace App\Support;
 
-class BloodPreasure
+class BloodPreassure
 {
     /**
      * Create a new blood preasure instance.

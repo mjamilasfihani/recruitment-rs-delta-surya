@@ -2,7 +2,7 @@
 
 namespace App\Models\Traits\Attribute;
 
-use App\Casts\BloodPreasureCast;
+use App\Casts\BloodPreassureCast;
 use App\Casts\BodyCountCast;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Support\Str;
@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
  * @property-read int|string $id
  * @property-read int|string $patient_id
  * @property-read string $temperature
- * @property-read \App\Support\BloodPreasure $blood_preasure
+ * @property-read \App\Support\BloodPreassure $blood_preassure
  * @property-read string $heart_rate
  * @property-read string $respiration_rate
  * @property-read \App\Support\BodyCount $body_count
@@ -29,7 +29,7 @@ trait VitalityAttribute
     protected function casts(): array
     {
         return [
-            'blood_preasure' => BloodPreasureCast::class,
+            'blood_preassure' => BloodPreassureCast::class,
             'body_count' => BodyCountCast::class,
         ];
     }

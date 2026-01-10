@@ -2,15 +2,15 @@
 
 namespace App\Casts;
 
-use App\Support\BloodPreasure;
+use App\Support\BloodPreassure;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
 
 /**
- * @implements CastsAttributes<BloodPreasure, BloodPreasure>
+ * @implements CastsAttributes<BloodPreassure, BloodPreassure>
  */
-class BloodPreasureCast implements CastsAttributes
+class BloodPreassureCast implements CastsAttributes
 {
     /**
      * Cast the given value.
@@ -19,9 +19,9 @@ class BloodPreasureCast implements CastsAttributes
      */
     public function get(Model $model, string $key, mixed $value, array $attributes)
     {
-        return new BloodPreasure(
-            $attributes['blood_preasure_systole'],
-            $attributes['blood_preasure_diastole'],
+        return new BloodPreassure(
+            $attributes['blood_preassure_systole'],
+            $attributes['blood_preassure_diastole'],
         );
     }
 
@@ -32,13 +32,13 @@ class BloodPreasureCast implements CastsAttributes
      */
     public function set(Model $model, string $key, mixed $value, array $attributes)
     {
-        if (! $value instanceof BloodPreasure) {
+        if (! $value instanceof BloodPreassure) {
             throw new InvalidArgumentException('The given value is not a Blood Preasure instance.');
         }
 
         return [
-            'blood_preasure_systole' => $value->systole,
-            'blood_preasure_diastole' => $value->diastole,
+            'blood_preassure_systole' => $value->systole,
+            'blood_preassure_diastole' => $value->diastole,
         ];
     }
 }

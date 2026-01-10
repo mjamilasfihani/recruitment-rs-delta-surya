@@ -1,6 +1,6 @@
 <x-layouts.guest>
     <x-slot:title>
-        {{ __('Index') }} | {{ app_name() }}
+        {{ __('Login') }} | {{ app_name() }}
     </x-slot>
 
     <x-slot:description>
