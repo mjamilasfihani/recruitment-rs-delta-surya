@@ -10,8 +10,8 @@ class BodyCount
      * @return void
      */
     public function __construct(
-        public string $weight,
         public string $height,
+        public string $weight,
     ) {
         // nothing todo...
     }

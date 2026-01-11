@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 
 /**
  * @property-read int|string $id
+ * @property-read int|string $doctor_id
  * @property-read \Illuminate\Support\Carbon $checkup_date
  * @property-read \HosmelQ\NameOfPerson\PersonName $name
  * @property-read int $age

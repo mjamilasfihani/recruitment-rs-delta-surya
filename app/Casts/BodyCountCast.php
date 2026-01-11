@@ -20,8 +20,8 @@ class BodyCountCast implements CastsAttributes
     public function get(Model $model, string $key, mixed $value, array $attributes)
     {
         return new BodyCount(
-            $attributes['body_count_weight'],
             $attributes['body_count_height'],
+            $attributes['body_count_weight'],
         );
     }
 
@@ -37,8 +37,8 @@ class BodyCountCast implements CastsAttributes
         }
 
         return [
-            'body_count_weight' => $value->weight,
             'body_count_height' => $value->height,
+            'body_count_weight' => $value->weight,
         ];
     }
 }

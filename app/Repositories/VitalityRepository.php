@@ -4,7 +4,7 @@ namespace App\Repositories;
 
 use App\Exceptions\GeneralException;
 use App\Models\Vitality;
-use App\Support\BloodPreasure;
+use App\Support\BloodPreassure;
 use App\Support\BodyCount;
 use Exception;
 use Illuminate\Support\Facades\DB;
@@ -43,10 +43,10 @@ final class VitalityRepository extends BaseRepository
             $model = $this->create([
                 'patient_id' => $attributes['patient_id'],
                 'temperature' => $attributes['temperature'],
-                'blood_preasure' => new BloodPreasure(systole: $attributes['blood_preasure_systole'], diastole: $attributes['blood_preasure_diastole']),
+                'blood_preassure' => new BloodPreassure(systole: $attributes['blood_preassure_systole'], diastole: $attributes['blood_preassure_diastole']),
                 'heart_rate' => $attributes['heart_rate'],
                 'respiration_rate' => $attributes['respiration_rate'],
-                'body_count' => new BodyCount(weight: $attributes['body_count_weight'], height: $attributes['body_count_height']),
+                'body_count' => new BodyCount(height: $attributes['body_count_height'], weight: $attributes['body_count_weight']),
                 'notes' => $attributes['notes'] ?? null,
             ]);
         } catch (Exception $e) {

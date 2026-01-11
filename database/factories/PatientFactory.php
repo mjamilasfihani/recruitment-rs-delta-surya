@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\TypeGender;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,6 +21,7 @@ class PatientFactory extends Factory
     public function definition(): array
     {
         return [
+            'doctor_id' => User::factory()->asDoctor(),
             'checkup_date' => ($now = now())->toDateString(),
             'name' => fake()->name(($gender = TypeGender::Female)->value),
             'age' => $age = rand(20, 60),

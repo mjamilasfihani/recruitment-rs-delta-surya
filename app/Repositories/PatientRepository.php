@@ -43,6 +43,7 @@ final class PatientRepository extends BaseRepository
 
         try {
             $model = $this->create([
+                'doctor_id' => $attributes['doctor_id'],
                 'checkup_date' => $attributes['checkup_date'] ?? now()->toDateString(),
                 'name' => PersonName::fromFull(fullName: $attributes['name']),
                 'age' => $attributes['age'],
@@ -117,5 +118,18 @@ final class PatientRepository extends BaseRepository
         DB::commit();
 
         return $result;
+    }
+
+    /**
+     * Set eloquent to load only patients of a given doctor's ID.
+     *
+     * @param  int|string  $id
+     * @return static
+     */
+    public function byDoctor($id)
+    {
+        $this->scopes['byDoctor'] = [$id];
+
+        return $this;
     }
 }
