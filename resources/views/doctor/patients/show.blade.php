@@ -84,9 +84,30 @@
                                 <th scope="row">{{ __('Medical History') }}</th>
                                 <td>:</td>
                                 <td>
-                                    <a class="btn btn-sm btn-primary" href="{{ route('doctor.patients.vitalities.index', [$patient]) }}" style="--cui-btn-padding-y: .25rem; --cui-btn-padding-x: .5rem; --cui-btn-font-size: .75rem;">
-                                        <i class="me-1 bi bi-eye"></i> {{ __('Preview :data', ['data' => __('Medical History')]) }}
-                                    </a>
+                                    @if (is_object($patient->vitality))
+                                        <a class="btn btn-sm btn-success text-white" href="{{ route('doctor.patients.vitalities.index', [$patient]) }}" style="--cui-btn-padding-y: .25rem; --cui-btn-padding-x: .5rem; --cui-btn-font-size: .75rem;">
+                                            <i class="me-1 bi bi-eye"></i> {{ __('Preview :data', ['data' => __('Medical History')]) }}
+                                        </a>
+                                    @else
+                                        <a class="btn btn-sm btn-primary" href="{{ route('doctor.patients.vitalities.index', [$patient]) }}" style="--cui-btn-padding-y: .25rem; --cui-btn-padding-x: .5rem; --cui-btn-font-size: .75rem;">
+                                            <i class="me-1 bi bi-plus-square"></i> {{ __('Add :data', ['data' => __('Medical History')]) }}
+                                        </a>
+                                    @endif
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">{{ __('Patient Recipes') }}</th>
+                                <td>:</td>
+                                <td>
+                                    @if (is_object($patient->vitality))
+                                        <a class="btn btn-sm {{ $patient->recipe->wasPending() ? 'btn-primary' : 'btn-success text-white' }}" href="{{ route('doctor.patients.recipes.index', [$patient]) }}" style="--cui-btn-padding-y: .25rem; --cui-btn-padding-x: .5rem; --cui-btn-font-size: .75rem;">
+                                            <i class="me-1 bi bi-list-ul"></i> {{ __('List of :data', ['data' => __('Recipes')]) }}
+                                        </a>
+                                    @else
+                                        <div class="text-danger">
+                                            <b>{{ __('Patient seem don\'t have any Medical Histories yet?') }}</b>
+                                        </div>
+                                    @endif
                                 </td>
                             </tr>
                             <tr>
@@ -106,26 +127,28 @@
                                 <td>:</td>
                                 <td>{{ $patient->updated_at->translatedFormat('d M Y, H:i') }}</td>
                             </tr>
-                            <tr>
-                                <th scope="row"></th>
-                                <td></td>
-                                <td>
-                                    <small>
-                                        <div class="d-flex">
-                                            <a class="me-3" href="{{ route('doctor.patients.edit', [$patient]) }}" style="text-decoration: none">
-                                                <i class="me-1 bi bi-pencil-square"></i> {{ __('Edit') }}
-                                            </a>
-                                            <form id="item-{{ $patient->id }}" action="{{ route('doctor.patients.destroy', [$patient]) }}" method="POST">
-                                                @csrf
-                                                @method('DELETE')
-                                                <a href="#delete" style="text-decoration: none" onclick="deleteConfirmation('item-{{ $patient->id }}')">
-                                                    <i class="me-1 bi bi-trash3"></i> {{ __('Delete') }}
+                            @if ($patient->recipe->wasPending())
+                                <tr>
+                                    <th scope="row"></th>
+                                    <td></td>
+                                    <td>
+                                        <small>
+                                            <div class="d-flex">
+                                                <a class="me-3" href="{{ route('doctor.patients.edit', [$patient]) }}" style="text-decoration: none">
+                                                    <i class="me-1 bi bi-pencil-square"></i> {{ __('Edit') }}
                                                 </a>
-                                            </form>
-                                        </div>
-                                    </small>
-                                </td>
-                            </tr>
+                                                <form id="item-{{ $patient->id }}" action="{{ route('doctor.patients.destroy', [$patient]) }}" method="POST">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <a href="#delete" style="text-decoration: none" onclick="deleteConfirmation('item-{{ $patient->id }}')">
+                                                        <i class="me-1 bi bi-trash3"></i> {{ __('Delete') }}
+                                                    </a>
+                                                </form>
+                                            </div>
+                                        </small>
+                                    </td>
+                                </tr>
+                            @endif
                         </tbody>
                     </table>
                 </div>
@@ -133,3 +156,4 @@
         </div>
     </div>
 </x-layouts.sidenav>
+

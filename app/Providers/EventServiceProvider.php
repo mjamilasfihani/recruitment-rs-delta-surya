@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Patient;
+use App\Observers\PatientObserver;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
 class EventServiceProvider extends ServiceProvider
@@ -12,7 +14,9 @@ class EventServiceProvider extends ServiceProvider
      * @var array<class-string<\Illuminate\Database\Eloquent\Model>, list<class-string>|class-string>
      */
     protected $observers = [
-        //
+        Patient::class => [
+            PatientObserver::class,
+        ],
     ];
 
     /**

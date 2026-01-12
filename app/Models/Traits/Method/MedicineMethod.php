@@ -16,7 +16,7 @@ namespace App\Models\Traits\Method;
  * @method static static findOrNew(int|string $id, array|string $columns = ['*']) Find a model by its primary key or return fresh model instance.
  * @method static static|null find(int|string $id, array|string $columns = ['*']) Find a model by its primary key.
  */
-trait VitalityMethod
+trait MedicineMethod
 {
     //
 }

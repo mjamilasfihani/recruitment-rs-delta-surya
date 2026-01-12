@@ -42,4 +42,10 @@ return [
         ],
     ],
 
+    'rs-delta-surya' => [
+        'email' => env('RS_DELTA_SURYA_API_EMAIL'),
+        'password' => env('RS_DELTA_SURYA_API_PASSWORD'),
+        'url' => rtrim(env('RS_DELTA_SURYA_URL'), '/'),
+    ],
+
 ];

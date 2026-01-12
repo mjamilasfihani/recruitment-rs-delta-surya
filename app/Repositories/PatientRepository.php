@@ -121,7 +121,7 @@ final class PatientRepository extends BaseRepository
     }
 
     /**
-     * Set eloquent to load only patients of a given doctor's ID.
+     * Set eloquent to load only patient of a given doctor's ID.
      *
      * @param  int|string  $id
      * @return static

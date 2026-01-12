@@ -19,7 +19,7 @@ use Illuminate\Support\Str;
  * @property-read \Illuminate\Support\Carbon $created_at
  * @property-read \Illuminate\Support\Carbon $updated_at
  */
-trait VitalityAttribute
+trait PatientVitalityAttribute
 {
     /**
      * Get the attributes that should be cast.
@@ -35,7 +35,7 @@ trait VitalityAttribute
     }
 
     /**
-     * Set the vitality's notes.
+     * Set the patient vitality's notes.
      */
     protected function notes(): Attribute
     {
