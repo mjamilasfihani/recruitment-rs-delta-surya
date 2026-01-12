@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Doctor\PatientVitalities\VitalityStoreRequest;
 use App\Http\Requests\Doctor\PatientVitalities\VitalityUpdateRequest;
 use App\Models\Patient;
-use App\Models\Vitality;
-use App\Repositories\VitalityRepository;
+use App\Models\PatientVitality;
+use App\Repositories\PatientVitalityRepository;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Support\Facades\Session;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -22,7 +22,7 @@ class PatientVitalityController extends Controller
     {
         Session::reflash();
 
-        return $this->render('doctor.patient-vitalities.index', ['patient' => $patient]);
+        return $this->render('doctor.patients.vitalities.index', ['patient' => $patient]);
     }
 
     /**
@@ -30,45 +30,45 @@ class PatientVitalityController extends Controller
      */
     public function create(Patient $patient): ViewContract
     {
-        abort_unless($patient->vitality()->doesntExist(), code: Response::HTTP_NOT_FOUND);
+        abort_if($patient->vitality()->exists(), code: Response::HTTP_NOT_FOUND);
 
-        return $this->render('doctor.patient-vitalities.create', ['patient' => $patient]);
+        return $this->render('doctor.patients.vitalities.create', ['patient' => $patient]);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Patient $patient, VitalityStoreRequest $request, VitalityRepository $vitalities): RedirectResponse
+    public function store(Patient $patient, VitalityStoreRequest $request, PatientVitalityRepository $vitalities): RedirectResponse
     {
-        $vitality = $vitalities->store($request->validated());
+        $vitalities->store($request->validated());
 
-        return redirect()->route('doctor.patients.vitalities.show', [$patient, $vitality])->with(['message' => __('Saved.')]);
+        return redirect()->route('doctor.patients.show', [$patient])->with(['message' => __('Saved.')]);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Patient $patient, Vitality $vitality): ViewContract
+    public function show(Patient $patient, PatientVitality $vitality): ViewContract
     {
-        abort_if($patient->vitality()->isNot($vitality), code: Response::HTTP_NOT_FOUND);
+        abort_if($vitality->isNot($patient->vitality), code: Response::HTTP_NOT_FOUND);
 
-        return $this->render('doctor.patient-vitalities.show', ['patient' => $patient, 'vitality' => $vitality]);
+        return $this->render('doctor.patients.vitalities.show', ['patient' => $patient, 'vitality' => $vitality]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Patient $patient, Vitality $vitality): ViewContract
+    public function edit(Patient $patient, PatientVitality $vitality): ViewContract
     {
-        abort_if($patient->vitality()->isNot($vitality), code: Response::HTTP_NOT_FOUND);
+        abort_if($vitality->isNot($patient->vitality) || $patient->recipe->wasReady(), code: Response::HTTP_NOT_FOUND);
 
-        return $this->render('doctor.patient-vitalities.edit', ['patient' => $patient, 'vitality' => $vitality]);
+        return $this->render('doctor.patients.vitalities.edit', ['patient' => $patient, 'vitality' => $vitality]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Patient $patient, VitalityUpdateRequest $request, Vitality $vitality, VitalityRepository $vitalities): RedirectResponse
+    public function update(Patient $patient, VitalityUpdateRequest $request, PatientVitality $vitality, PatientVitalityRepository $vitalities): RedirectResponse
     {
         $vitalities->update($vitality, $request->validated());
 
@@ -78,7 +78,7 @@ class PatientVitalityController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Patient $patient, Vitality $vitality, VitalityRepository $vitalities): RedirectResponse
+    public function destroy(Patient $patient, PatientVitality $vitality, PatientVitalityRepository $vitalities): RedirectResponse
     {
         $vitalities->destroy($vitality);
 

@@ -4,12 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Vitality extends Model
+class Recipe extends Model
 {
-    use Traits\Attribute\VitalityAttribute,
-        Traits\Method\VitalityMethod,
-        Traits\Relationship\VitalityRelationship,
-        Traits\Scope\VitalityScope;
+    use Traits\Attribute\RecipeAttribute,
+        Traits\Method\RecipeMethod,
+        Traits\Relationship\RecipeRelationship,
+        Traits\Scope\RecipeScope;
 
     /**
      * The database connection that should be used by the model.
@@ -23,7 +23,7 @@ class Vitality extends Model
      *
      * @var string
      */
-    protected $table = 'vitalities';
+    protected $table = 'recipes';
 
     /**
      * The attributes that are mass assignable.
@@ -32,16 +32,7 @@ class Vitality extends Model
      */
     protected $fillable = [
         'patient_id',
-        'temperature',
-        'blood_preassure', // --> updating via caster
-        'blood_preassure_systole',
-        'blood_preassure_diastole',
-        'heart_rate',
-        'respiration_rate',
-        'body_count', // --> updating via caster
-        'body_count_height',
-        'body_count_weight',
-        'notes',
+        'status',
     ];
 
     /**

@@ -9,12 +9,12 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 
 /**
  * @property-read Pivot|null $pivot Interact with pivotable relation.
- * @property-read Collection<int, Media> $attachments Get all of the vitality's attachments.
+ * @property-read Collection<int, Media> $attachments Get all of the patient vitality's attachments.
  */
-trait VitalityRelationship
+trait PatientVitalityRelationship
 {
     /**
-     * Get all of the vitality's attachments.
+     * Get all of the patient vitality's attachments.
      *
      * @return MorphMany<Media, $this>
      */

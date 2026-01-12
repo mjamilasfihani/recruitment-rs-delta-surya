@@ -68,16 +68,18 @@
                                                 <a class="me-3" href="{{ route('doctor.patients.show', [$patient]) }}" style="text-decoration: none">
                                                     <i class="me-1 bi bi-eye"></i> {{ __('Preview') }}
                                                 </a>
-                                                <a class="me-3" href="{{ route('doctor.patients.edit', [$patient]) }}" style="text-decoration: none">
-                                                    <i class="me-1 bi bi-pencil-square"></i> {{ __('Edit') }}
-                                                </a>
-                                                <form id="item-{{ $patient->id }}" action="{{ route('doctor.patients.destroy', [$patient]) }}" method="POST">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <a href="#delete" style="text-decoration: none" onclick="deleteConfirmation('item-{{ $patient->id }}')">
-                                                        <i class="me-1 bi bi-trash3"></i> {{ __('Delete') }}
+                                                @if ($patient->recipe->wasPending())
+                                                    <a class="me-3" href="{{ route('doctor.patients.edit', [$patient]) }}" style="text-decoration: none">
+                                                        <i class="me-1 bi bi-pencil-square"></i> {{ __('Edit') }}
                                                     </a>
-                                                </form>
+                                                    <form id="item-{{ $patient->id }}" action="{{ route('doctor.patients.destroy', [$patient]) }}" method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <a href="#delete" style="text-decoration: none" onclick="deleteConfirmation('item-{{ $patient->id }}')">
+                                                            <i class="me-1 bi bi-trash3"></i> {{ __('Delete') }}
+                                                        </a>
+                                                    </form>
+                                                @endif
                                             </div>
                                         </small>
                                     </td>

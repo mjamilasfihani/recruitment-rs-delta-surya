@@ -2,26 +2,25 @@
 
 namespace App\Repositories;
 
+use App\Enums\RecipeStatus;
 use App\Exceptions\GeneralException;
-use App\Models\Vitality;
-use App\Support\BloodPreassure;
-use App\Support\BodyCount;
+use App\Models\Recipe;
 use Exception;
 use Illuminate\Support\Facades\DB;
 
 /**
- * @template TModel of Vitality
+ * @template TModel of Recipe
  *
  * @extends BaseRepository<TModel>
  */
-final class VitalityRepository extends BaseRepository
+final class RecipeRepository extends BaseRepository
 {
     /**
      * Create the repository instance.
      *
      * @return void
      */
-    public function __construct(Vitality $model)
+    public function __construct(Recipe $model)
     {
         $this->model = $model;
     }
@@ -42,12 +41,7 @@ final class VitalityRepository extends BaseRepository
         try {
             $model = $this->create([
                 'patient_id' => $attributes['patient_id'],
-                'temperature' => $attributes['temperature'],
-                'blood_preassure' => new BloodPreassure(systole: $attributes['blood_preassure_systole'], diastole: $attributes['blood_preassure_diastole']),
-                'heart_rate' => $attributes['heart_rate'],
-                'respiration_rate' => $attributes['respiration_rate'],
-                'body_count' => new BodyCount(height: $attributes['body_count_height'], weight: $attributes['body_count_weight']),
-                'notes' => $attributes['notes'] ?? null,
+                'status' => $attributes['status'] ?? RecipeStatus::Pending,
             ]);
         } catch (Exception $e) {
             DB::rollBack();

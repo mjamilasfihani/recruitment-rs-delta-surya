@@ -41,11 +41,6 @@
                     <table class="table m-0" style="--cui-table-bg: white">
                         <tbody>
                             <tr>
-                                <td colspan="3">
-                                    <h5 class="my-1">[{{ __('Patient') }}]</h5>
-                                </td>
-                            </tr>
-                            <tr>
                                 <th scope="row">{{ __('Checkup Date') }}</th>
                                 <td>:</td>
                                 <td>{{ $patient->checkup_date->translatedFormat('d F Y') }}</td>
@@ -65,19 +60,6 @@
                                 <td>:</td>
                                 <td>{{ __(Str::ucfirst($patient->gender->value)) }}</td>
                             </tr>
-                            <tr>
-                                <th scope="row">{{ __('Date of Birth') }}</th>
-                                <td>:</td>
-                                <td>{{ $patient->date_of_birth->toDateString() }}</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            <div>
-                <div class="table-responsive border rounded text-wrap">
-                    <table class="table m-0" style="--cui-table-bg: white">
-                        <tbody>
                             <tr>
                                 <th scope="row">{{ __('Temperature') }}</th>
                                 <td>:</td>
@@ -123,26 +105,28 @@
                                 <td>:</td>
                                 <td>{{ $vitality->updated_at->translatedFormat('d M Y, H:i') }}</td>
                             </tr>
-                            <tr>
-                                <th scope="row"></th>
-                                <td></td>
-                                <td>
-                                    <small>
-                                        <div class="d-flex">
-                                            <a class="me-3" href="{{ route('doctor.patients.vitalities.edit', [$patient, $vitality]) }}" style="text-decoration: none">
-                                                <i class="me-1 bi bi-pencil-square"></i> {{ __('Edit') }}
-                                            </a>
-                                            <form id="item-{{ $vitality->id }}" action="{{ route('doctor.patients.vitalities.destroy', [$patient, $vitality]) }}" method="POST">
-                                                @csrf
-                                                @method('DELETE')
-                                                <a href="#delete" style="text-decoration: none" onclick="deleteConfirmation('item-{{ $vitality->id }}')">
-                                                    <i class="me-1 bi bi-trash3"></i> {{ __('Delete') }}
+                            @if ($patient->recipe->wasPending())
+                                <tr>
+                                    <th scope="row"></th>
+                                    <td></td>
+                                    <td>
+                                        <small>
+                                            <div class="d-flex">
+                                                <a class="me-3" href="{{ route('doctor.patients.vitalities.edit', [$patient, $vitality]) }}" style="text-decoration: none">
+                                                    <i class="me-1 bi bi-pencil-square"></i> {{ __('Edit') }}
                                                 </a>
-                                            </form>
-                                        </div>
-                                    </small>
-                                </td>
-                            </tr>
+                                                <form id="item-{{ $vitality->id }}" action="{{ route('doctor.patients.vitalities.destroy', [$patient, $vitality]) }}" method="POST">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <a href="#delete" style="text-decoration: none" onclick="deleteConfirmation('item-{{ $vitality->id }}')">
+                                                        <i class="me-1 bi bi-trash3"></i> {{ __('Delete') }}
+                                                    </a>
+                                                </form>
+                                            </div>
+                                        </small>
+                                    </td>
+                                </tr>
+                            @endif
                         </tbody>
                     </table>
                 </div>
@@ -150,3 +134,4 @@
         </div>
     </div>
 </x-layouts.sidenav>
+

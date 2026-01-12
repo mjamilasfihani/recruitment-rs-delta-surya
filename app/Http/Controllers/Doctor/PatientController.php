@@ -10,6 +10,7 @@ use App\Repositories\PatientRepository;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class PatientController extends Controller
 {
@@ -54,6 +55,8 @@ class PatientController extends Controller
      */
     public function edit(Patient $patient): ViewContract
     {
+        abort_unless($patient->recipe->wasPending(), code: Response::HTTP_NOT_FOUND);
+
         return $this->render('doctor.patients.edit', ['patient' => $patient]);
     }
 
