@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class MedicinePrice extends Model
 {
-    // use Traits\Attribute\MedicinePriceAttribute,
-    //     Traits\Method\MedicinePriceMethod,
-    //     Traits\Relationship\MedicinePriceRelationship,
-    //     Traits\Scope\MedicinePriceScope;
+    use Traits\Attribute\MedicinePriceAttribute,
+        Traits\Method\MedicinePriceMethod,
+        Traits\Relationship\MedicinePriceRelationship,
+        Traits\Scope\MedicinePriceScope;
 
     /**
      * The database connection that should be used by the model.
@@ -34,8 +34,10 @@ class MedicinePrice extends Model
         'id',
         'medicine_id',
         'unit_price',
+        'start_date', // --> updating via caster
         'start_date_value',
         'start_date_formatted',
+        'end_date', // --> updating via caster
         'end_date_value',
         'end_date_formatted',
     ];

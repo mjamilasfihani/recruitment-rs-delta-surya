@@ -19,7 +19,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind(UploadServiceContract::class, UploadService::class);
 
-        $this->app->bind(ApiConnector::class, function () {
+        $this->app->bind(function (): ApiConnector {
             return new ApiConnector(Http::baseUrl(config()->string('services.rs-delta-surya.url')));
         });
     }

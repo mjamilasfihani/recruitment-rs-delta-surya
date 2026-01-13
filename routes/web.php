@@ -35,6 +35,9 @@ Route::middleware('auth')->group(function () {
         // Doctors Routes
         Route::middleware('user_type:doctor')->group(base_path('routes/doctor.php'));
 
+        // Pharmacist Routes
+        Route::middleware('user_type:pharmacist')->group(base_path('routes/pharmacist.php'));
+
     });
 
     // Profile Routes

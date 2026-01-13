@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Invoice extends Model
 {
-    // use Traits\Attribute\InvoiceAttribute,
-    //     Traits\Method\InvoiceMethod,
-    //     Traits\Relationship\InvoiceRelationship,
-    //     Traits\Scope\InvoiceScope;
+    use Traits\Attribute\InvoiceAttribute,
+        Traits\Method\InvoiceMethod,
+        Traits\Relationship\InvoiceRelationship,
+        Traits\Scope\InvoiceScope;
 
     /**
      * The database connection that should be used by the model.
@@ -32,6 +32,7 @@ class Invoice extends Model
      */
     protected $fillable = [
         'patient_id',
+        'is_archived',
     ];
 
     /**
