@@ -37,7 +37,7 @@
                 </a>
             </div>
             <div>
-                <form action="{{ route('doctor.patients.vitalities.store', [$patient]) }}" method="POST">
+                <form action="{{ route('doctor.patients.vitalities.store', [$patient]) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-3 card card-body bg-white">
                         <div class="mb-3">
@@ -104,6 +104,12 @@
                             <x-inputs.textarea class="mb-1" id="notes" name="notes" placeholder="..." rows="3" :has-error="$errors->has('notes')">{{ old('notes') }}</x-inputs.textarea>
                             <x-inputs.error class="list-unstyled" :messages="$errors->first('notes')" />
                         </div>
+                        <div class="mb-3">
+                            <x-inputs.label for="attachments" :value="__('Attachments')" />
+                            <small>| max. 2mb</small>
+                            <x-inputs.text id="attachments" name="attachments" type="file" :has-error="$errors->has('attachments')" />
+                            <x-inputs.error class="list-unstyled" :messages="$errors->first('attachments')" />
+                        </div>
                     </div>
                     <div class="row g-2">
                         <div class="col-auto">
@@ -122,3 +128,4 @@
         </div>
     </div>
 </x-layouts.sidenav>
+

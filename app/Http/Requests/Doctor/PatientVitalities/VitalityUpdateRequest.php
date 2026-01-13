@@ -3,9 +3,20 @@
 namespace App\Http\Requests\Doctor\PatientVitalities;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\File;
 
 class VitalityUpdateRequest extends FormRequest
 {
+    /**
+     * Prepare the data for validation.
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->mergeIfMissing([
+            'attachments' => null,
+        ]);
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -52,6 +63,10 @@ class VitalityUpdateRequest extends FormRequest
             'notes' => [
                 'nullable',
                 'string',
+            ],
+            'attachments' => [
+                'nullable',
+                File::default()->max(2 * 1024),
             ],
         ];
     }
