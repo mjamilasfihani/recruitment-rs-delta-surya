@@ -5,6 +5,7 @@ namespace App\Http\Requests\Doctor\PatientVitalities;
 use App\Models\Patient;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\File;
 
 class VitalityStoreRequest extends FormRequest
 {
@@ -17,9 +18,9 @@ class VitalityStoreRequest extends FormRequest
             'patient_id' => $this->segment(3),
         ]);
 
-        // $this->mergeIfMissing([
-        //     'attachments' => [],
-        // ]);
+        $this->mergeIfMissing([
+            'attachments' => null,
+        ]);
     }
 
     /**
@@ -72,6 +73,10 @@ class VitalityStoreRequest extends FormRequest
             'notes' => [
                 'nullable',
                 'string',
+            ],
+            'attachments' => [
+                'nullable',
+                File::default()->max(2 * 1024),
             ],
         ];
     }

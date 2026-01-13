@@ -93,7 +93,15 @@
                             <tr>
                                 <th scope="row">{{ __('Attachments') }}</th>
                                 <td>:</td>
-                                <td>...</td>
+                                <td>
+                                    <ul class="list-unstyled mb-0">
+                                        @foreach ($vitality->attachments as $attachment)
+                                            <li>
+                                                &SmallCircle; <a href="{{ $attachment->file()->getUrl() }}" target="blank">{{ $attachment->file_name }}</a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </td>
                             </tr>
                             <tr>
                                 <th scope="row">{{ __('Created') }}</th>

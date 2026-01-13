@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Doctor;
 
+use App\Contracts\UploadServiceContract;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Doctor\PatientVitalities\VitalityStoreRequest;
 use App\Http\Requests\Doctor\PatientVitalities\VitalityUpdateRequest;
@@ -38,9 +39,11 @@ class PatientVitalityController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Patient $patient, VitalityStoreRequest $request, PatientVitalityRepository $vitalities): RedirectResponse
+    public function store(Patient $patient, VitalityStoreRequest $request, PatientVitalityRepository $vitalities, UploadServiceContract $services): RedirectResponse
     {
-        $vitalities->store($request->validated());
+        $vitality = $vitalities->store($input = $request->validated());
+
+        when($input['attachments'], fn ($attachment) => $vitality->attachments()->create($services->ordinary($attachment)->toArray()));
 
         return redirect()->route('doctor.patients.show', [$patient])->with(['message' => __('Saved.')]);
     }
@@ -68,9 +71,13 @@ class PatientVitalityController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Patient $patient, VitalityUpdateRequest $request, PatientVitality $vitality, PatientVitalityRepository $vitalities): RedirectResponse
+    public function update(Patient $patient, VitalityUpdateRequest $request, PatientVitality $vitality, PatientVitalityRepository $vitalities, UploadServiceContract $services): RedirectResponse
     {
-        $vitalities->update($vitality, $request->validated());
+        $vitalities->update($vitality, $input = $request->validated());
+
+        when($input['attachments'], fn () => $vitality->attachments->each(fn ($attachment) => $attachment->delete()));
+
+        when($input['attachments'], fn ($attachment) => $vitality->attachments()->create($services->ordinary($attachment)->toArray()));
 
         return redirect()->route('doctor.patients.vitalities.show', [$patient, $vitality])->with(['message' => __('Saved.')]);
     }
@@ -80,6 +87,8 @@ class PatientVitalityController extends Controller
      */
     public function destroy(Patient $patient, PatientVitality $vitality, PatientVitalityRepository $vitalities): RedirectResponse
     {
+        $vitality->attachments->each(fn () => $vitality->attachments->each(fn ($attachment) => $attachment->delete()));
+
         $vitalities->destroy($vitality);
 
         return redirect()->route('doctor.patients.index', [$patient])->with(['message' => __('Deleted.')]);

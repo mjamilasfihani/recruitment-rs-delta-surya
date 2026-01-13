@@ -40,7 +40,7 @@
                 </a>
             </div>
             <div>
-                <form action="{{ route('doctor.patients.vitalities.update', [$patient, $vitality]) }}" method="POST">
+                <form action="{{ route('doctor.patients.vitalities.update', [$patient, $vitality]) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PATCH')
                     <div class="mb-3 card card-body bg-white">
@@ -107,6 +107,12 @@
                             <x-inputs.label for="notes" :value="__('Notes')" />
                             <x-inputs.textarea class="mb-1" id="notes" name="notes" placeholder="..." rows="3" :has-error="$errors->has('notes')">{{ old('notes', $vitality->notes) }}</x-inputs.textarea>
                             <x-inputs.error class="list-unstyled" :messages="$errors->first('notes')" />
+                        </div>
+                        <div class="mb-3">
+                            <x-inputs.label for="attachments" :value="__('Attachments')" />
+                            <small>&mdash; {{ __('Feel free to re-upload if you want to change the related file.') }} | max. 2mb</small>
+                            <x-inputs.text id="attachments" name="attachments" type="file" :has-error="$errors->has('attachments')" />
+                            <x-inputs.error class="list-unstyled" :messages="$errors->first('attachments')" />
                         </div>
                     </div>
                     <div class="row g-2">
