@@ -10,6 +10,7 @@
     "license": "None",
     "require": {
         "php": "^8.3",
+        "barryvdh/laravel-dompdf": "^3.1",
         "hosmelq/name-of-person": "^0.3",
         "laravel/framework": "^12.40",
         "laravel/sanctum": "^4.2",

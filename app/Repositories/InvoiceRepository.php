@@ -40,6 +40,7 @@ final class InvoiceRepository extends BaseRepository
         try {
             $model = $this->create([
                 'patient_id' => $attributes['patient_id'],
+                'is_archived' => $attributes['is_archived'] ?? false,
             ]);
         } catch (Exception $e) {
             DB::rollBack();

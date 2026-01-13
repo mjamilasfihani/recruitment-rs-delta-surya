@@ -15,6 +15,7 @@
         <directory name="database/seeders"/>
         <ignoreFiles>
             <directory name="app/Models/Traits/Relationship"/>
+            <directory name="app/Providers"/>
             <directory name="app/Repositories"/>
             <directory name="app/ThirdParties/RsDeltaSurya"/>
             <directory name="vendor"/>
