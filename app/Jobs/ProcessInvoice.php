@@ -8,6 +8,8 @@ use App\ThirdParties\RsDeltaSurya\ApiConnector;
 use App\ThirdParties\RsDeltaSurya\Services\ActualPrice;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Http\Client\Pool;
+use Illuminate\Support\Facades\Http;
 
 class ProcessInvoice implements ShouldQueue
 {
@@ -29,6 +31,8 @@ class ProcessInvoice implements ShouldQueue
      */
     public function handle(ApiConnector $services, MedicinePriceRepository $prices): void
     {
+        $services->authenticate();
+
         // first we need to remove any
         // synced price from invoice
         //
@@ -44,10 +48,9 @@ class ProcessInvoice implements ShouldQueue
                 fn ($medicine) => $medicine->price?->deleteQuietly() ?? true
             );
 
-        $callback = fn (string $medicineId) => collect($services
-            ->request()
-            ->get("/medicines/{$medicineId}/prices")
-            ->json('prices'));
+        $responses = Http::pool(fn (Pool $pool) => $medicines->mapWithKeys(fn ($m) => [
+            $pool->as("{$m->data['id']}")->baseUrl($services->baseUrl())->withToken(...$services->token()->redeem())->get("/medicines/{$m->data['id']}/prices"),
+        ])->all());
 
         $priceIds = [];
 
@@ -57,11 +60,12 @@ class ProcessInvoice implements ShouldQueue
             // so it will fallback to previouse url
             // if there is trigger any exception
             //
-            $prices->store([
+            $price = $prices->store([
                 'medicine_id' => $medicine->id,
-            ] + $price = (new ActualPrice($callback($medicine->id)))->getPriceByCheckupDate($this->patient->checkup_date));
+                'data' => (new ActualPrice(collect($responses[$medicine->data['id']]->json('prices'))))->getPriceByCheckupDate($this->patient->checkup_date),
+            ]);
 
-            $priceIds[] = $price['id'];
+            $priceIds[] = $price->id;
         }
 
         // last but not least we recover again the

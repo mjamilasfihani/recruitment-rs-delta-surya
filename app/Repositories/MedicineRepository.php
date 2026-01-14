@@ -39,8 +39,11 @@ final class MedicineRepository extends BaseRepository
 
         try {
             $model = $this->create([
-                'id' => $attributes['id'],
-                'name' => $attributes['name'],
+                'data' => [
+                    'id' => $attributes['data']['id'],
+                    'name' => $attributes['data']['name'],
+                    'quantity' => $attributes['quantity'] ?? 1,
+                ],
             ]);
         } catch (Exception $e) {
             DB::rollBack();

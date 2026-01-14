@@ -1,6 +1,6 @@
 <x-layouts.app>
     <x-slot:title>
-        {{ __('Index') }} | {{ app_name() }}
+        {{ __('Loading...') }} | {{ app_name() }}
     </x-slot>
 
     <x-slot:description>
@@ -19,7 +19,7 @@
                         <div class="spinner-border text-dark" role="status">
                             <span class="visually-hidden">Loading...</span>
                         </div>
-                        <p class="mt-3">Preparing Application...</p>
+                        <p class="mt-3">Please Wait...</p>
                     </div>
                 </div>
             </div>

@@ -31,15 +31,14 @@ class MedicinePrice extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'id',
         'medicine_id',
-        'unit_price',
-        'start_date', // --> updating via caster
-        'start_date_value',
-        'start_date_formatted',
-        'end_date', // --> updating via caster
-        'end_date_value',
-        'end_date_formatted',
+        'data', // --> updating via caster
+        'data_id',
+        'data_unit_price',
+        'data_start_date_value',
+        'data_start_date_formatted',
+        'data_end_date_value',
+        'data_end_date_formatted',
     ];
 
     /**
@@ -55,24 +54,4 @@ class MedicinePrice extends Model
      * @var list<string>
      */
     protected $with = [];
-
-    /**
-     * Get the value indicating whether the IDs are incrementing.
-     *
-     * @return bool
-     */
-    public function getIncrementing()
-    {
-        return false;
-    }
-
-    /**
-     * Get the auto-incrementing key type.
-     *
-     * @return string
-     */
-    public function getKeyType()
-    {
-        return 'string';
-    }
 }

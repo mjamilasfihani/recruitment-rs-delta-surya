@@ -31,8 +31,10 @@ class Medicine extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'id',
-        'name',
+        'data', // --> updating via caster
+        'data_id',
+        'data_name',
+        'quantity',
     ];
 
     /**
@@ -48,24 +50,4 @@ class Medicine extends Model
      * @var list<string>
      */
     protected $with = [];
-
-    /**
-     * Get the value indicating whether the IDs are incrementing.
-     *
-     * @return bool
-     */
-    public function getIncrementing()
-    {
-        return false;
-    }
-
-    /**
-     * Get the auto-incrementing key type.
-     *
-     * @return string
-     */
-    public function getKeyType()
-    {
-        return 'string';
-    }
 }

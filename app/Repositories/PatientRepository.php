@@ -121,14 +121,14 @@ final class PatientRepository extends BaseRepository
     }
 
     /**
-     * Set eloquent to load only patient of a given doctor's ID.
+     * Set eloquent to load only patients of a given recipe status.
      *
-     * @param  int|string  $id
+     * @param  \App\Enums\RecipeStatus  $status
      * @return static
      */
-    public function byDoctor($id)
+    public function recipeWas($status)
     {
-        $this->scopes['byDoctor'] = [$id];
+        $this->scopes['recipeWas'] = [$status];
 
         return $this;
     }

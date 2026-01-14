@@ -5,7 +5,7 @@
         </a>
     </li>
     <li class="nav-item">
-        <a class="nav-link" href="{{ route('pharmacist.patients.index') }}">
+        <a class="nav-link" href="{{ route('pharmacist.all-patients') }}">
             <i class="nav-icon bi bi-person-lines-fill"></i> {{ __('List of :data', ['data' => __('Patients')]) }}
         </a>
     </li>

@@ -32,7 +32,7 @@ Route::middleware('auth')->group(function () {
         // Dashboard
         Route::get(RouteServiceProvider::HOME, [DashboardController::class, 'show'])->name('dashboard');
 
-        // Doctors Routes
+        // Doctor Routes
         Route::middleware('user_type:doctor')->group(base_path('routes/doctor.php'));
 
         // Pharmacist Routes

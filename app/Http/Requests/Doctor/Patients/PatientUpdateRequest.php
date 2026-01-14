@@ -20,7 +20,7 @@ class PatientUpdateRequest extends FormRequest
         return [
             'checkup_date' => [
                 'required',
-                'date',
+                Rule::date()->beforeOrEqual(today()),
             ],
             'name' => [
                 'required',

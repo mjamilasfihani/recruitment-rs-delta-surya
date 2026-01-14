@@ -12,13 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('medicine_prices', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->uuid('medicine_id');
-            $table->unsignedInteger('unit_price');
-            $table->date('start_date_value');
-            $table->string('start_date_formatted', 100);
-            $table->date('end_date_value')->nullable();
-            $table->string('end_date_formatted', 100)->nullable();
+            $table->id();
+            $table->unsignedInteger('medicine_id');
+            $table->uuid('data_id');
+            $table->unsignedInteger('data_unit_price');
+            $table->date('data_start_date_value');
+            $table->string('data_start_date_formatted', 100);
+            $table->date('data_end_date_value')->nullable();
+            $table->string('data_end_date_formatted', 100)->nullable();
             $table->timestamps();
         });
     }

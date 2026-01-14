@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('medicine_recipe', function (Blueprint $table) {
             $table->unsignedBigInteger('recipe_id');
-            $table->uuid('medicine_id');
+            $table->unsignedBigInteger('medicine_id');
         });
     }
 

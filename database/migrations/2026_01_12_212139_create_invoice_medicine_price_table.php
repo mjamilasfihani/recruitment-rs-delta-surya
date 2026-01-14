@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('invoice_medicine_price', function (Blueprint $table) {
-            $table->uuid('medicine_price_id');
+            $table->unsignedBigInteger('medicine_price_id');
             $table->unsignedBigInteger('invoice_id');
         });
     }

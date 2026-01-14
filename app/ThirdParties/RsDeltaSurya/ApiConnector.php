@@ -29,6 +29,14 @@ class ApiConnector
     }
 
     /**
+     * Get the http client request url.
+     */
+    public function baseUrl()
+    {
+        return config()->string('services.rs-delta-surya.url');
+    }
+
+    /**
      * Get the http client request credentials.
      */
     public function credentials()
@@ -65,6 +73,6 @@ class ApiConnector
      */
     public function request()
     {
-        return $this->request->withToken(($token = $this->token())->access_token, $token->token_type);
+        return $this->request->withToken(...$this->token()->redeem());
     }
 }

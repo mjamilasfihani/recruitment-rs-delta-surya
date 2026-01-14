@@ -84,12 +84,12 @@
                                 <th scope="row">{{ __('Medical History') }}</th>
                                 <td>:</td>
                                 <td>
-                                    @if (is_object($patient->vitality))
-                                        <a class="btn btn-sm btn-success text-white" href="{{ route('doctor.patients.vitalities.index', [$patient]) }}" style="--cui-btn-padding-y: .25rem; --cui-btn-padding-x: .5rem; --cui-btn-font-size: .75rem;">
+                                    @if ($patient->vitality()->exists())
+                                        <a class="btn btn-sm btn-success text-white" href="{{ route('doctor.patients.vitality.show', [$patient]) }}" style="--cui-btn-padding-y: .25rem; --cui-btn-padding-x: .5rem; --cui-btn-font-size: .75rem;">
                                             <i class="me-1 bi bi-eye"></i> {{ __('Preview :data', ['data' => __('Medical History')]) }}
                                         </a>
                                     @else
-                                        <a class="btn btn-sm btn-primary" href="{{ route('doctor.patients.vitalities.index', [$patient]) }}" style="--cui-btn-padding-y: .25rem; --cui-btn-padding-x: .5rem; --cui-btn-font-size: .75rem;">
+                                        <a class="btn btn-sm btn-primary" href="{{ route('doctor.patients.vitality.create', [$patient]) }}" style="--cui-btn-padding-y: .25rem; --cui-btn-padding-x: .5rem; --cui-btn-font-size: .75rem;">
                                             <i class="me-1 bi bi-plus-square"></i> {{ __('Add :data', ['data' => __('Medical History')]) }}
                                         </a>
                                     @endif
@@ -99,7 +99,7 @@
                                 <th scope="row">{{ __('Patient Recipes') }}</th>
                                 <td>:</td>
                                 <td>
-                                    @if (is_object($patient->vitality))
+                                    @if ($patient->vitality()->exists())
                                         <a class="btn btn-sm {{ $patient->recipe->wasPending() ? 'btn-primary' : 'btn-success text-white' }}" href="{{ route('doctor.patients.recipes.index', [$patient]) }}" style="--cui-btn-padding-y: .25rem; --cui-btn-padding-x: .5rem; --cui-btn-font-size: .75rem;">
                                             <i class="me-1 bi bi-list-ul"></i> {{ __('List of :data', ['data' => __('Recipes')]) }}
                                         </a>

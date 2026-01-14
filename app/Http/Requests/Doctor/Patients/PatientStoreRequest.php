@@ -36,7 +36,7 @@ class PatientStoreRequest extends FormRequest
             ],
             'checkup_date' => [
                 'required',
-                'date',
+                Rule::date()->beforeOrEqual(today()),
             ],
             'name' => [
                 'required',

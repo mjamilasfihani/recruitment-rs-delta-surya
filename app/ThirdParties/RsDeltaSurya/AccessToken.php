@@ -102,6 +102,14 @@ class AccessToken extends Model
     }
 
     /**
+     * Redem the token credentials so (serialize).
+     */
+    public function redeem(): array
+    {
+        return ['token' => $this->access_token, 'type' => $this->token_type];
+    }
+
+    /**
      * Determine if the current token is valid.
      */
     public function isValid(): bool

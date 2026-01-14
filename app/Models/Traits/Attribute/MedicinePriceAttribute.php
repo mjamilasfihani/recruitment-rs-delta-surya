@@ -7,9 +7,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 /**
  * @property-read int|string $id
  * @property-read int|string $medicine_id
- * @property-read int $unit_price
- * @property-read array{value:string, formatted:string} $start_date
- * @property-read array{value:string|null, formatted:string|null} $end_date
+ * @property-read array{id:string, unit_price:int, start_date:array{value:string, formatted:string}, end_date:array{value:string|null, formatted:string|null}} $data
  * @property-read \Illuminate\Support\Carbon $created_at
  * @property-read \Illuminate\Support\Carbon $updated_at
  */
@@ -26,44 +24,35 @@ trait MedicinePriceAttribute
     }
 
     /**
-     * Interact with medicine price's start date.
+     * Interact with medicine's data.
      */
-    protected function startDate(): Attribute
+    protected function data(): Attribute
     {
         return Attribute::make(
-            get: function (mixed $timestamp, array $attributes) {
+            get: function (mixed $value, array $attributes) {
                 return [
-                    'value' => $attributes['start_date_value'],
-                    'formatted' => $attributes['start_date_formatted'],
+                    'id' => $attributes['data_id'],
+                    'unit_price' => $attributes['data_unit_price'],
+                    'start_date' => [
+                        'value' => $attributes['data_start_date_value'],
+                        'formatted' => $attributes['data_start_date_formatted'],
+                    ],
+                    'end_date' => [
+                        'value' => $attributes['data_end_date_value'] ?? null,
+                        'formatted' => $attributes['data_end_date_formatted'] ?? null,
+                    ],
                 ];
             },
-            set: function (array $timestamp) {
+            set: function (array $value) {
                 return [
-                    'start_date_value' => $timestamp['value'],
-                    'start_date_formatted' => $timestamp['formatted'],
-                ];
-            }
-        );
-    }
-
-    /**
-     * Interact with medicine end's start date.
-     */
-    protected function endDate(): Attribute
-    {
-        return Attribute::make(
-            get: function (mixed $timestamp, array $attributes) {
-                return [
-                    'value' => $attributes['end_date_value'] ?? null,
-                    'formatted' => $attributes['end_date_formatted'] ?? null,
+                    'data_id' => $value['id'],
+                    'data_unit_price' => $value['unit_price'],
+                    'data_start_date_value' => $value['start_date']['value'],
+                    'data_start_date_formatted' => $value['start_date']['formatted'],
+                    'data_end_date_value' => $value['end_date']['value'] ?? null,
+                    'data_end_date_formatted' => $value['end_date']['formatted'] ?? null,
                 ];
             },
-            set: function (array $timestamp) {
-                return [
-                    'end_date_value' => $timestamp['value'] ?? null,
-                    'end_date_formatted' => $timestamp['formatted'] ?? null,
-                ];
-            }
         );
     }
 }

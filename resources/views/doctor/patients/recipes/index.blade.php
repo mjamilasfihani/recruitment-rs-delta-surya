@@ -54,14 +54,14 @@
                                         @csrf
                                         @method('DELETE')
                                         <div class="my-auto">
-                                            {{ $medicine->name }}
+                                            {{ $medicine->data['name'] }}
                                             <button class="ms-1 btn btn-outline-danger btn-sm" type="submit" style="--cui-btn-padding-y: .25rem; --cui-btn-padding-x: .5rem; --cui-btn-font-size: .75rem;">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </div>
                                     </form>
                                 @else
-                                    {{ $medicine->name }}
+                                    {{ $medicine->data['name'] }}
                                 @endif
                             </li>
                         @empty
@@ -72,7 +72,7 @@
             </div>
             @if ($patient->recipe->wasPending() && $patient->recipe->medicines()->exists())
                 <div class="col-auto">
-                    <form action="{{ route('doctor.patiens.recipes.confirm', [$patient]) }}" method="POST">
+                    <form action="{{ route('doctor.patients.recipes.confirm', [$patient]) }}" method="POST">
                         @csrf
                         <x-button class="btn-sm btn-primary" type="submit">
                             <i class="me-1 bi bi-upload"></i> {{ __('Finish & Send to Pharmacist') }}
@@ -83,3 +83,4 @@
         </div>
     </div>
 </x-layouts.sidenav>
+
