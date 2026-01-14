@@ -17,7 +17,7 @@
         "laravel/tinker": "^2.10",
         "league/flysystem-path-prefixing": "^3.28",
         "league/flysystem-read-only": "^3.28",
-        "livewire/livewire": "^3.7",
+        "livewire/livewire": "^4.0",
         "milwad/laravel-validate": "^1.9"
     },
     "require-dev": {
