@@ -57,7 +57,7 @@ jobs:
 
       - name: Create project
         run: |
-          ls ../
+          cd ../
           zip -r build.zip mjamilasfihani-recruitment-rs-delta-surya/
 
       - name: Create Release and Upload Release Assets
