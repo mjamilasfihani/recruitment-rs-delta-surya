@@ -12,8 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('medicines', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->text('name');
+            $table->id();
+            $table->uuid('data_id');
+            $table->text('data_name');
+            $table->unsignedInteger('quantity')->default(1);
             $table->timestamps();
         });
     }

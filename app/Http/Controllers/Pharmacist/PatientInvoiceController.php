@@ -5,66 +5,59 @@ namespace App\Http\Controllers\Pharmacist;
 use App\Http\Controllers\Controller;
 use App\Jobs\ProcessInvoice;
 use App\Models\Patient;
-use App\Repositories\InvoiceRepository;
-use App\ThirdParties\RsDeltaSurya\ApiConnector;
-use App\ThirdParties\RsDeltaSurya\Middleware\TokenRegistry;
-use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Contracts\View\View as ViewContract;
+use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\HttpFoundation\Response;
 
 class PatientInvoiceController extends Controller
 {
     /**
-     * Create a new controller instance.
-     *
-     * @return void
+     * Show the form for creating the resource.
      */
-    public function __construct()
+    public function create(): never
     {
-        $this->middleware([TokenRegistry::class]);
+        abort(404);
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store the newly created resource in storage.
      */
-    public function store(Patient $patient, InvoiceRepository $invoices): RedirectResponse
+    public function store(Request $request): never
     {
-        abort_unless($patient->invoice()->doesntExist(), code: Response::HTTP_NOT_FOUND);
-
-        $invoices->store(['patient_id' => $patient->id]);
-
-        return redirect()->route('pharmacist.patients.invoices.show', [$patient]);
+        abort(404);
     }
 
     /**
-     * Display the specified resource.
+     * Display the resource.
      */
-    public function show(Patient $patient)
+    public function show(Patient $patient): ViewContract
     {
-        abort_unless($patient->invoice()->exists(), code: Response::HTTP_NOT_FOUND);
-
-        return $this->render('pharmacist.patients.invoices.show', ['patient' => $patient]);
+        return $this->render('pharmacist.patients.invoice.show', ['patient' => $patient]);
     }
 
     /**
-     * Update the specified resource in storage.
+     * Show the form for editing the resource.
      */
-    public function update(Patient $patient, ApiConnector $services)
+    public function edit(): never
+    {
+        abort(404);
+    }
+
+    /**
+     * Update the resource in storage.
+     */
+    public function update(Request $request, Patient $patient): RedirectResponse
     {
         ProcessInvoice::dispatchSync($patient);
 
-        return redirect()->route('pharmacist.patients.invoices.show', [$patient])->with(['message' => __('Saved.')]);
+        return redirect()->route('pharmacist.patients.invoice.show', [$patient])->with(['message' => __('Saved.')]);
     }
 
     /**
-     * Generate & save current patient's invoice into app.
+     * Remove the resource from storage.
      */
-    public function generate(Patient $patient): Response
+    public function destroy(): never
     {
-        $pdf = Pdf::loadView('misc.bill', ['patient' => $patient]);
-
-        $patient->invoice?->update(['is_archived' => true]);
-
-        return $pdf->download();
+        abort(404);
     }
 }

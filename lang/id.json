@@ -11,6 +11,7 @@
     "All :data": "Semua :data",
     "All rights reserved.": "Hak Cipta Dilindungi.",
     "Already registered?": "Sudah terdaftar?",
+    "Are you sure?": "Apakah Anda yakin?",
     "Are you sure you want to delete your account?": "Apakah Anda yakin ingin menghapus akun Anda?",
     "Attachments": "Lampiran",
     "Back to :page page": "Kembali ke halaman :page",
@@ -53,6 +54,7 @@
     "Feel free to re-upload if you want to change the related file.": "Silahkan unggah ulang jika Anda ingin merubah berkas terkait.",
     "Female": "Wanita",
     "Finish & Send to Pharmacist": "Selesaikan & Kirim ke Apoteker",
+    "Finish Transaction": "Selesaikan Transaksi",
     "First Name": "Nama Depan",
     "Forbidden": "Dilarang",
     "Forgot Password": "Lupa Kata Sandi",
@@ -157,7 +159,9 @@
     "Verify Email Address": "Verifikasi Alamat Email",
     "Whoops!": "Aduh!",
     "y.o.": "thn.",
+    "Yes, I am sure": "Ya, Saya yakin",
     "You are receiving this email because we received a password reset request for your account.": "Anda menerima email ini karena kami menerima permintaan pengaturan ulang kata sandi untuk akun anda.",
     "You're logged in!": "Anda sudah masuk!",
+    "You won't be able to revert this!": "Anda tidak dapat memulihkan konten ini nantinya!",
     "Your email address is unverified.": "Alamat email Anda belum diverifikasi."
 }

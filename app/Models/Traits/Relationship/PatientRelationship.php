@@ -13,9 +13,9 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 /**
  * @property-read Pivot|null $pivot Interact with pivotable relation.
  * @property-read User $doctor Get the doctor of the patient.
- * @property-read PatientVitality|null $vitality Get the patient vitality associated with the patient.
+ * @property-read PatientVitality $vitality Get the patient vitality associated with the patient.
  * @property-read Recipe $recipe Get the recipe associated with the patient.
- * @property-read Invoice|null $invoice Get the invoice associated with the patient.
+ * @property-read Invoice $invoice Get the invoice associated with the patient.
  */
 trait PatientRelationship
 {

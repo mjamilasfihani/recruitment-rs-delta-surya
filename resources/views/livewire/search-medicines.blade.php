@@ -10,8 +10,8 @@
                     <li class="list-group-item bg-white" wire:key="{{ $medicine['id'] }}">
                         <form action="{{ route('doctor.patients.recipes.store', [$patient]) }}" method="POST">
                             @csrf
-                            <input name="id" type="hidden" value="{{ $medicine['id'] }}" />
-                            <input name="name" type="hidden" value="{{ $medicine['name'] }}" />
+                            <input name="data[id]" type="hidden" value="{{ $medicine['id'] }}" />
+                            <input name="data[name]" type="hidden" value="{{ $medicine['name'] }}" />
                             <div class="my-auto">
                                 {{ $medicine['name'] }}
                                 <button class="ms-1 btn btn-outline-primary btn-sm" type="submit" style="--cui-btn-padding-y: .25rem; --cui-btn-padding-x: .5rem; --cui-btn-font-size: .75rem;">

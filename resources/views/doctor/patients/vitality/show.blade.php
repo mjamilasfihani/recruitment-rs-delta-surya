@@ -63,39 +63,39 @@
                             <tr>
                                 <th scope="row">{{ __('Temperature') }}</th>
                                 <td>:</td>
-                                <td><b>{{ $vitality->temperature }} &#8451;</b></td>
+                                <td><b>{{ $patient->vitality->temperature }} &#8451;</b></td>
                             </tr>
                             <tr>
                                 <th scope="row">{{ __('Blood Preassure') }}</th>
                                 <td>:</td>
-                                <td><b>{{ $vitality->blood_preassure->systole }}/{{ $vitality->blood_preassure->diastole }} mmHg</b></td>
+                                <td><b>{{ $patient->vitality->blood_preassure->systole }}/{{ $patient->vitality->blood_preassure->diastole }} mmHg</b></td>
                             </tr>
                             <tr>
                                 <th scope="row">{{ __('Heart Rate') }}</th>
                                 <td>:</td>
-                                <td><b>{{ $vitality->heart_rate }} bpm</b></td>
+                                <td><b>{{ $patient->vitality->heart_rate }} bpm</b></td>
                             </tr>
                             <tr>
                                 <th scope="row">{{ __('Respiration Rate') }}</th>
                                 <td>:</td>
-                                <td><b>{{ $vitality->respiration_rate }} BPM</b></td>
+                                <td><b>{{ $patient->vitality->respiration_rate }} BPM</b></td>
                             </tr>
                             <tr>
                                 <th scope="row">{{ __('Body Count') }}</th>
                                 <td>:</td>
-                                <td><b>{{ $vitality->body_count->height }} cm / {{ $vitality->body_count->weight }} kg</b></td>
+                                <td><b>{{ $patient->vitality->body_count->height }} cm / {{ $patient->vitality->body_count->weight }} kg</b></td>
                             </tr>
                             <tr>
                                 <th scope="row">{{ __('Notes') }}</th>
                                 <td>:</td>
-                                <td>{{ $vitality->notes ?? '-' }}</td>
+                                <td>{{ $patient->vitality->notes ?? '-' }}</td>
                             </tr>
                             <tr>
                                 <th scope="row">{{ __('Attachments') }}</th>
                                 <td>:</td>
                                 <td>
                                     <ul class="list-unstyled mb-0">
-                                        @foreach ($vitality->attachments as $attachment)
+                                        @foreach ($patient->vitality->attachments as $attachment)
                                             <li>
                                                 &SmallCircle; <a href="{{ $attachment->file()->getUrl() }}" target="blank">{{ $attachment->file_name }}</a>
                                             </li>
@@ -106,12 +106,12 @@
                             <tr>
                                 <th scope="row">{{ __('Created') }}</th>
                                 <td>:</td>
-                                <td>{{ $vitality->created_at->translatedFormat('d M Y, H:i') }}</td>
+                                <td>{{ $patient->vitality->created_at->translatedFormat('d M Y, H:i') }}</td>
                             </tr>
                             <tr>
                                 <th scope="row">{{ __('Updated') }}</th>
                                 <td>:</td>
-                                <td>{{ $vitality->updated_at->translatedFormat('d M Y, H:i') }}</td>
+                                <td>{{ $patient->vitality->updated_at->translatedFormat('d M Y, H:i') }}</td>
                             </tr>
                             @if ($patient->recipe->wasPending())
                                 <tr>
@@ -120,13 +120,13 @@
                                     <td>
                                         <small>
                                             <div class="d-flex">
-                                                <a class="me-3" href="{{ route('doctor.patients.vitalities.edit', [$patient, $vitality]) }}" style="text-decoration: none">
+                                                <a class="me-3" href="{{ route('doctor.patients.vitality.edit', [$patient]) }}" style="text-decoration: none">
                                                     <i class="me-1 bi bi-pencil-square"></i> {{ __('Edit') }}
                                                 </a>
-                                                <form id="item-{{ $vitality->id }}" action="{{ route('doctor.patients.vitalities.destroy', [$patient, $vitality]) }}" method="POST">
+                                                <form id="item-{{ $patient->vitality->id }}" action="{{ route('doctor.patients.vitality.destroy', [$patient]) }}" method="POST">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <a href="#delete" style="text-decoration: none" onclick="deleteConfirmation('item-{{ $vitality->id }}')">
+                                                    <a href="#delete" style="text-decoration: none" onclick="deleteConfirmation('item-{{ $patient->vitality->id }}')">
                                                         <i class="me-1 bi bi-trash3"></i> {{ __('Delete') }}
                                                     </a>
                                                 </form>

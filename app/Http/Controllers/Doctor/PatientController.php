@@ -10,7 +10,6 @@ use App\Repositories\PatientRepository;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\HttpFoundation\Response;
 
 class PatientController extends Controller
 {
@@ -19,7 +18,7 @@ class PatientController extends Controller
      */
     public function index(PatientRepository $patients): ViewContract
     {
-        $paginator = $patients->byDoctor(Auth::id())->latest('checkup_date')->paginate(pageName: 'tab')->withQueryString();
+        $paginator = $patients->where('doctor_id', Auth::id())->latest('checkup_date')->paginate(perPage: 10, pageName: 'tab');
 
         return $this->render('doctor.patients.index', ['paginator' => $paginator]);
     }
@@ -39,7 +38,7 @@ class PatientController extends Controller
     {
         $patient = $patients->store($request->validated());
 
-        return redirect()->route('doctor.patients.vitalities.index', [$patient])->with(['message' => __('Saved.')]);
+        return redirect()->route('doctor.patients.vitality.show', [$patient])->with(['message' => __('Saved.')]);
     }
 
     /**
@@ -47,6 +46,8 @@ class PatientController extends Controller
      */
     public function show(Patient $patient): ViewContract
     {
+        abort_if($patient->doctor()->isNot(Auth::user()), 404);
+
         return $this->render('doctor.patients.show', ['patient' => $patient]);
     }
 
@@ -55,7 +56,7 @@ class PatientController extends Controller
      */
     public function edit(Patient $patient): ViewContract
     {
-        abort_unless($patient->recipe->wasPending(), code: Response::HTTP_NOT_FOUND);
+        abort_if($patient->doctor()->isNot(Auth::user()) ?: $patient->recipe->wasReady(), 404);
 
         return $this->render('doctor.patients.edit', ['patient' => $patient]);
     }
@@ -65,6 +66,8 @@ class PatientController extends Controller
      */
     public function update(PatientUpdateRequest $request, Patient $patient, PatientRepository $patients): RedirectResponse
     {
+        abort_if($patient->doctor()->isNot(Auth::user()) ?: $patient->recipe->wasReady(), 404);
+
         $patients->update($patient, $request->validated());
 
         return redirect()->route('doctor.patients.show', [$patient])->with(['message' => __('Saved.')]);
@@ -75,6 +78,8 @@ class PatientController extends Controller
      */
     public function destroy(Patient $patient, PatientRepository $patients): RedirectResponse
     {
+        abort_if($patient->doctor()->isNot(Auth::user()) ?: $patient->recipe->wasReady(), 404);
+
         $patients->destroy($patient);
 
         return redirect()->route('doctor.patients.index')->with(['message' => __('Deleted.')]);

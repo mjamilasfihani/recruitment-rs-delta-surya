@@ -39,16 +39,18 @@ final class MedicinePriceRepository extends BaseRepository
 
         try {
             $model = $this->create([
-                'id' => $attributes['id'],
                 'medicine_id' => $attributes['medicine_id'],
-                'unit_price' => $attributes['unit_price'],
-                'start_date' => [
-                    'value' => $attributes['start_date']['value'],
-                    'formatted' => $attributes['start_date']['formatted'],
-                ],
-                'end_date' => [
-                    'value' => $attributes['end_date']['value'] ?? null,
-                    'formatted' => $attributes['end_date']['formatted'] ?? null,
+                'data' => [
+                    'id' => $attributes['data']['id'],
+                    'unit_price' => $attributes['data']['unit_price'],
+                    'start_date' => [
+                        'value' => $attributes['data']['start_date']['value'],
+                        'formatted' => $attributes['data']['start_date']['formatted'],
+                    ],
+                    'end_date' => [
+                        'value' => $attributes['data']['end_date']['value'] ?? null,
+                        'formatted' => $attributes['data']['end_date']['formatted'] ?? null,
+                    ],
                 ],
             ]);
         } catch (Exception $e) {

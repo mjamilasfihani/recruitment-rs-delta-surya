@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Doctor;
+namespace App\Http\Requests\Doctor\PatientRecipes;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -14,11 +14,11 @@ class PatientRecipeStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => [
+            'data.id' => [
                 'required',
                 'string',
             ],
-            'name' => [
+            'data.name' => [
                 'required',
                 'string',
             ],

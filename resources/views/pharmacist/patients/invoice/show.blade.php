@@ -13,7 +13,7 @@
                 <a href="{{ route('dashboard') }}">{{ __('Home') }}</a>
             </li>
             <li class="breadcrumb-item">
-                <a href="{{ route('pharmacist.patients.index') }}">{{ __('List of :data', ['data' => __('Patient')]) }}</a>
+                <a href="{{ route('pharmacist.all-patients') }}">{{ __('List of :data', ['data' => __('Patient')]) }}</a>
             </li>
             <li class="breadcrumb-item active">
                 <span>{{ __('Invoice') }}</span>
@@ -31,15 +31,23 @@
                     {{ __('Before generate the bill, please fetch the medicine price at first.') }}
                 </p>
             </div>
-            <div class="col-12 col-md-auto mt-md-auto">
-                <form action="{{ route('pharmacist.patients.invoices.update', [$patient]) }}" method="POST">
-                    @csrf
-                    @method('PATCH')
-                    <x-button class="btn-sm btn-primary" type="submit">
-                        <i class="me-1 bi bi-arrow-repeat"></i> {{ __('Sync Prices') }}
-                    </x-button>
-                </form>
-            </div>
+            @if ($patient->invoice->isNotArchived())
+                <div class="col-12 col-md-auto mt-md-auto">
+                    <form action="{{ route('pharmacist.patients.invoice.update', [$patient]) }}" method="POST">
+                        @csrf
+                        @method('PATCH')
+                        <x-button class="btn-sm btn-primary" type="submit">
+                            <i class="me-1 bi bi-arrow-repeat"></i> {{ __('Sync Prices') }}
+                        </x-button>
+                    </form>
+                </div>
+            @else
+                <div class="col-12 col-md-auto mt-md-auto">
+                    <a class="btn btn-sm btn-secondary" href="{{ route('pharmacist.patients.invoice.generate', [$patient]) }}" target="__blank">
+                        <i class="me-1 bi bi-printer"></i> {{ __('Print Bill') }}
+                    </a>
+                </div>
+            @endif
             <div>
                 <div class="table-responsive border rounded text-wrap">
                     <table class="table m-0" style="--cui-table-bg: white">
@@ -53,16 +61,16 @@
                             </tr>
                             @foreach ($patient->recipe->medicines as $medicine)
                                 <tr>
-                                    <th scope="row">{{ $medicine->name }}</th>
+                                    <th scope="row">{{ $medicine->data['name'] }}</th>
                                     <td>:</td>
                                     <td>
-                                        Rp{{ $medicine->price?->unit_price ?? 0 }},00- per unit.
+                                        Rp{{ $medicine->price?->data['unit_price'] ?? 0 }},00- per unit.
                                     </td>
                                     <td class="text-center">
                                         {{ $medicine->quantity ?? 1 }}
                                     </td>
                                     <td>
-                                        Rp{{ ($medicine->price?->unit_price ?? 0) * ($medicine->quantity ?? 1) }},00-
+                                        Rp{{ ($medicine->price?->data['unit_price'] ?? 0) * ($medicine->quantity ?? 1) }},00-
                                     </td>
                                 </tr>
                             @endforeach
@@ -71,14 +79,16 @@
                 </div>
             </div>
             @if ($patient->recipe->medicines()->has('price')->exists())
-                <div class="col-auto">
-                    <form action="{{ route('pharmacist.patients.invoices.generate', [$patient]) }}" method="POST">
-                        @csrf
-                        <x-button class="btn-sm btn-secondary" type="submit">
-                            <i class="me-1 bi bi-printer"></i> {{ __('Print Bill') }}
-                        </x-button>
-                    </form>
-                </div>
+                @if ($patient->invoice->isNotArchived())
+                    <div class="col-auto">
+                        <form action="{{ route('pharmacist.patients.invoice.finish', [$patient]) }}" method="POST">
+                            @csrf
+                            <x-button class="btn btn-sm btn-danger" type="submit">
+                                <i class="me-1 bi bi-check-circle"></i> {{ __('Finish Transaction') }}
+                            </x-button>
+                        </form>
+                    </div>
+                @endif
             @endif
         </div>
     </div>

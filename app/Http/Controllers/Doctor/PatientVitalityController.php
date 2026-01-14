@@ -7,39 +7,27 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Doctor\PatientVitalities\VitalityStoreRequest;
 use App\Http\Requests\Doctor\PatientVitalities\VitalityUpdateRequest;
 use App\Models\Patient;
-use App\Models\PatientVitality;
 use App\Repositories\PatientVitalityRepository;
 use Illuminate\Contracts\View\View as ViewContract;
-use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\HttpFoundation\Response;
 
 class PatientVitalityController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     */
-    public function index(Patient $patient): ViewContract
-    {
-        Session::reflash();
-
-        return $this->render('doctor.patients.vitalities.index', ['patient' => $patient]);
-    }
-
-    /**
-     * Show the form for creating a new resource.
+     * Show the form for creating the resource.
      */
     public function create(Patient $patient): ViewContract
     {
-        abort_if($patient->vitality()->exists(), code: Response::HTTP_NOT_FOUND);
+        abort_if($patient->doctor()->isNot(Auth::user()) ?: $patient->vitality()->exists(), 404);
 
-        return $this->render('doctor.patients.vitalities.create', ['patient' => $patient]);
+        return $this->render('doctor.patients.vitality.create', ['patient' => $patient]);
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store the newly created resource in storage.
      */
-    public function store(Patient $patient, VitalityStoreRequest $request, PatientVitalityRepository $vitalities, UploadServiceContract $services): RedirectResponse
+    public function store(VitalityStoreRequest $request, Patient $patient, PatientVitalityRepository $vitalities, UploadServiceContract $services): RedirectResponse
     {
         $vitality = $vitalities->store($input = $request->validated());
 
@@ -49,48 +37,52 @@ class PatientVitalityController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Display the resource.
      */
-    public function show(Patient $patient, PatientVitality $vitality): ViewContract
+    public function show(Patient $patient): ViewContract
     {
-        abort_if($vitality->isNot($patient->vitality), code: Response::HTTP_NOT_FOUND);
+        abort_if($patient->doctor()->isNot(Auth::user()), 404);
 
-        return $this->render('doctor.patients.vitalities.show', ['patient' => $patient, 'vitality' => $vitality]);
+        return $this->render('doctor.patients.vitality.show', ['patient' => $patient]);
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show the form for editing the resource.
      */
-    public function edit(Patient $patient, PatientVitality $vitality): ViewContract
+    public function edit(Patient $patient): ViewContract
     {
-        abort_if($vitality->isNot($patient->vitality) || $patient->recipe->wasReady(), code: Response::HTTP_NOT_FOUND);
+        abort_if($patient->doctor()->isNot(Auth::user()) ?: ($patient->recipe->wasReady() ?: $patient->vitality()->exists()), 404);
 
-        return $this->render('doctor.patients.vitalities.edit', ['patient' => $patient, 'vitality' => $vitality]);
+        return $this->render('doctor.patients.vitality.edit', ['patient' => $patient]);
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update the resource in storage.
      */
-    public function update(Patient $patient, VitalityUpdateRequest $request, PatientVitality $vitality, PatientVitalityRepository $vitalities, UploadServiceContract $services): RedirectResponse
+    public function update(VitalityUpdateRequest $request, Patient $patient, PatientVitalityRepository $vitalities, UploadServiceContract $services): RedirectResponse
     {
-        $vitalities->update($vitality, $input = $request->validated());
+        abort_if($patient->doctor()->isNot(Auth::user()) ?: ($patient->recipe->wasReady() ?: $patient->vitality()->exists()), 404);
 
-        when($input['attachments'], fn () => $vitality->attachments->each(fn ($attachment) => $attachment->delete()));
+        $vitalities->update($vitality = $patient->vitality, $input = $request->validated());
+
+        when($request->hasFile('attachments'), fn () => $vitality->attachments->each(fn ($attachment) => $attachment->delete()));
 
         when($input['attachments'], fn ($attachment) => $vitality->attachments()->create($services->ordinary($attachment)->toArray()));
 
-        return redirect()->route('doctor.patients.vitalities.show', [$patient, $vitality])->with(['message' => __('Saved.')]);
+        return redirect()->route('doctor.patients.vitality.show', [$patient])->with(['message' => __('Saved.')]);
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Remove the resource from storage.
      */
-    public function destroy(Patient $patient, PatientVitality $vitality, PatientVitalityRepository $vitalities): RedirectResponse
+    public function destroy(Patient $patient, PatientVitalityRepository $vitalities): RedirectResponse
     {
-        $vitality->attachments->each(fn () => $vitality->attachments->each(fn ($attachment) => $attachment->delete()));
+        abort_if($patient->doctor()->isNot(Auth::user()) ?: ($patient->recipe->wasReady() ?: $patient->vitality()->exists()), 404);
+
+        ($vitality = $patient->vitality)->attachments->each(fn ($attachment) => $attachment->delete());
 
         $vitalities->destroy($vitality);
 
-        return redirect()->route('doctor.patients.index', [$patient])->with(['message' => __('Deleted.')]);
+        return redirect()->route('doctor.patients.show', [$patient])->with(['message' => __('Deleted.')]);
     }
 }

@@ -37,7 +37,7 @@
                 </a>
             </div>
             <div>
-                <form action="{{ route('doctor.patients.vitalities.store', [$patient]) }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('doctor.patients.vitality.store', [$patient]) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-3 card card-body bg-white">
                         <div class="mb-3">

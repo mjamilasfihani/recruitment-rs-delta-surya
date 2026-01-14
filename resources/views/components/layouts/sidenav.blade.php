@@ -107,6 +107,25 @@
     @vite(['resources/js/layouts/sidenav-scripts.js'])
 
     @stack('after-scripts')
+
+    <script>
+        function deleteConfirmation(formId) {
+            Swal.fire({
+                icon: 'warning',
+                title: "{{ __('Are you sure?') }}",
+                text: "{{ __('You won\'t be able to revert this!') }}",
+                confirmButtonColor: '#5856d6',
+                confirmButtonText: "{{ __('Yes, I am sure') }}",
+                showCancelButton: true,
+                cancelButtonColor: '#e55353',
+                cancelButtonText: "{{ __('Cancel') }}",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById(formId).submit();
+                }
+            });
+        }
+    </script>
 </body>
 </html>
 

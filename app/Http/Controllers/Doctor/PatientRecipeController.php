@@ -2,31 +2,18 @@
 
 namespace App\Http\Controllers\Doctor;
 
-use App\Enums\RecipeStatus;
 use App\Http\Controllers\Controller;
-use App\Http\Middleware\PatientMustHaveMedicalRecords;
-use App\Http\Requests\Doctor\PatientRecipeStoreRequest;
+use App\Http\Requests\Doctor\PatientRecipes\PatientRecipeStoreRequest;
 use App\Models\Medicine;
 use App\Models\Patient;
 use App\Repositories\MedicineRepository;
-use App\Repositories\RecipeRepository;
-use App\ThirdParties\RsDeltaSurya\Middleware\TokenRegistry;
 use Illuminate\Contracts\View\View as ViewContract;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\HttpFoundation\Response;
 
 class PatientRecipeController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-    public function __construct()
-    {
-        $this->middleware([PatientMustHaveMedicalRecords::class, TokenRegistry::class]);
-    }
-
     /**
      * Display a listing of the resource.
      */
@@ -36,11 +23,11 @@ class PatientRecipeController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Show the form for creating a new resource.
      */
-    public function show(): never
+    public function create(Patient $patient): never
     {
-        abort(code: Response::HTTP_NOT_FOUND);
+        abort(404);
     }
 
     /**
@@ -48,6 +35,8 @@ class PatientRecipeController extends Controller
      */
     public function store(Patient $patient, PatientRecipeStoreRequest $request, MedicineRepository $medicines): RedirectResponse
     {
+        abort_if($patient->doctor()->isNot(Auth::user()) ?: $patient->recipe->wasReady(), 404);
+
         $medicine = $medicines->store($request->validated());
 
         $patient->recipe->medicines()->attach($medicine->id);
@@ -56,24 +45,40 @@ class PatientRecipeController extends Controller
     }
 
     /**
+     * Display the specified resource.
+     */
+    public function show(Patient $patient, Medicine $medicine): never
+    {
+        abort(404);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Patient $patient, Medicine $medicine): never
+    {
+        abort(404);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Patient $patient, Request $request, Medicine $medicine): never
+    {
+        abort(404);
+    }
+
+    /**
      * Remove the specified resource from storage.
      */
     public function destroy(Patient $patient, Medicine $medicine, MedicineRepository $medicines): RedirectResponse
     {
+        abort_if($patient->doctor()->isNot(Auth::user()) ?: $patient->recipe->wasReady(), 404);
+
         $medicines->destroy($medicine);
 
         $patient->recipe->medicines()->detach($medicine->id);
 
         return redirect()->route('doctor.patients.recipes.index', [$patient])->with(['message' => __('Deleted.')]);
-    }
-
-    /**
-     * Indicate that recipe is ready to send into pharmacy.
-     */
-    public function confirm(Patient $patient, RecipeRepository $recipes): RedirectResponse
-    {
-        $recipes->update($patient->recipe, ['status' => RecipeStatus::Ready]);
-
-        return redirect()->route('doctor.patients.show', [$patient])->with(['message' => __('Saved.')]);
     }
 }

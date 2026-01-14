@@ -57,12 +57,12 @@
         @foreach ($patient->invoice->prices as $price)
             <tr>
                 <td>
-                    <b>{{ $price->medicine->name }}</b>
+                    <b>{{ $price->medicine->data['name'] }}</b>
                 </td>
                 <td style="text-align: center">{{ $price->medicine->quantity ?? 1 }}</td>
-                <td>{{ Number::currency($price->unit_price, in: 'IDR', locale: 'id') }}</td>
+                <td>{{ Number::currency($price->data['unit_price'], in: 'IDR', locale: 'id') }}</td>
                 <td>
-                    <i>{{ Number::currency($count = $price->unit_price * ($price->medicine->quantity ?? 1), in: 'IDR', locale: 'id') }}</i>
+                    <i>{{ Number::currency($count = $price->data['unit_price'] * ($price->medicine->quantity ?? 1), in: 'IDR', locale: 'id') }}</i>
                 </td>
             </tr>
             @php
