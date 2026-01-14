@@ -55,11 +55,16 @@ jobs:
         with:
           name: mjamilasfihani-recruitment-rs-delta-surya
 
+      - name: Create project
+        run: |
+          zip -r build.zip mjamilasfihani-recruitment-rs-delta-surya/
+
       - name: Create Release and Upload Release Assets
         uses: softprops/action-gh-release@v2
         if: github.ref_type == 'tag'
         with:
-          files: mjamilasfihani-recruitment-rs-delta-surya/*
+          files: |
+            build.zip
           draft: false
           prerelease: false
         env:
