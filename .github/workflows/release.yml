@@ -43,30 +43,3 @@ jobs:
           path: |
             ./
             !./node_modules
-
-  main:
-    name: Upload
-    needs: build
-    runs-on: ubuntu-22.04
-
-    steps:
-      - name: Downloading artifact
-        uses: actions/download-artifact@v7
-        with:
-          name: mjamilasfihani-recruitment-rs-delta-surya
-
-      - name: Create project
-        run: |
-          cd ../
-          zip -r build.zip mjamilasfihani-recruitment-rs-delta-surya/
-
-      - name: Create Release and Upload Release Assets
-        uses: softprops/action-gh-release@v2
-        if: github.ref_type == 'tag'
-        with:
-          files: |
-            build.zip
-          draft: false
-          prerelease: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
